@@ -1,0 +1,793 @@
+{
+  "$schema": "../schemas/acceptance-checklist.schema.json",
+  "id": "ai-software-acceptance-checklist",
+  "version": "1.0.0",
+  "locales": [
+    "en",
+    "hu",
+    "de"
+  ],
+  "sources": [
+    "Production go-live and handover post-mortems (ERP, custom software, AI assistants)",
+    "Regulation (EU) 2024/1689 (Artificial Intelligence Act)",
+    "Regulation (EU) 2016/679 (GDPR), Art. 28",
+    "MIT Project NANDA, The GenAI Divide: State of AI in Business 2025"
+  ],
+  "priorities": {
+    "must": {
+      "en": "Must-Pass",
+      "hu": "Kötelező kapu",
+      "de": "Pflicht-Gate"
+    },
+    "high": {
+      "en": "High",
+      "hu": "Fontos",
+      "de": "Hoch"
+    }
+  },
+  "statuses": {
+    "pass": {
+      "en": "Pass",
+      "hu": "Megfelelt",
+      "de": "Bestanden"
+    },
+    "fix": {
+      "en": "Needs Fix",
+      "hu": "Javítandó",
+      "de": "Nachbessern"
+    },
+    "blocker": {
+      "en": "Blocker",
+      "hu": "Blokkoló",
+      "de": "Blocker"
+    },
+    "open": {
+      "en": "Open",
+      "hu": "Nyitott",
+      "de": "Offen"
+    },
+    "na": {
+      "en": "N/A",
+      "hu": "Nem releváns",
+      "de": "N/A"
+    }
+  },
+  "gate": {
+    "readinessThreshold": 0.85,
+    "rules": {
+      "en": "NO-GO if any check is a Blocker. HOLD while any Must-Pass check is not Pass (N/A excluded). GO when every Must-Pass check passes and readiness (Pass / applicable) is at least 85%. Otherwise HOLD until the remaining High checks close.",
+      "hu": "NO-GO, ha bármely pont Blokkoló. VÁRAKOZÁS, amíg bármely kötelező pont nem Megfelelt (a Nem releváns pontok kimaradnak). GO, ha minden kötelező pont Megfelelt és a készültség (Megfelelt / releváns) legalább 85%. Egyébként VÁRAKOZÁS a fennmaradó Fontos pontok lezárásáig.",
+      "de": "NO-GO, sobald ein Punkt Blocker ist. WARTEN, solange ein Pflichtpunkt nicht Bestanden ist (N/A ausgenommen). GO, wenn alle Pflichtpunkte bestanden sind und die Bereitschaft (Bestanden / relevant) mindestens 85 % beträgt. Sonst WARTEN, bis die übrigen Punkte mit Priorität Hoch abgeschlossen sind."
+    }
+  },
+  "categories": [
+    {
+      "id": "business",
+      "order": 1,
+      "title": {
+        "en": "Scope, ROI & named delivery team (anti-bait-and-switch)",
+        "hu": "Üzleti cél, mérés és név szerinti csapat (bait-and-switch ellen)",
+        "de": "Zielbild, Wirtschaftlichkeit & benanntes Team (gegen Bait-and-Switch)"
+      }
+    },
+    {
+      "id": "data",
+      "order": 2,
+      "title": {
+        "en": "Data migration, go-live safety & kill-switch",
+        "hu": "Adatmigráció, biztonságos élesítés és kill-switch",
+        "de": "Datenmigration, sicherer Go-Live & Kill-Switch"
+      }
+    },
+    {
+      "id": "security",
+      "order": 3,
+      "title": {
+        "en": "Security, RBAC & AI guardrails",
+        "hu": "Biztonság, jogosultság (RBAC) és AI-korlátok",
+        "de": "Sicherheit, Rollenrechte (RBAC) & KI-Leitplanken"
+      }
+    },
+    {
+      "id": "aiAct",
+      "order": 4,
+      "title": {
+        "en": "EU AI Act (Art. 4, 5, 16, 26, 27, 50 & Annex III)",
+        "hu": "EU AI Act (4., 5., 16., 26., 27., 50. cikk és III. melléklet)",
+        "de": "EU AI Act (Art. 4, 5, 16, 26, 27, 50 & Anhang III)"
+      }
+    },
+    {
+      "id": "training",
+      "order": 5,
+      "title": {
+        "en": "Role-based training & hypercare",
+        "hu": "Szerepkör-alapú oktatás és hypercare",
+        "de": "Rollenbasierte Schulung & Hypercare"
+      }
+    },
+    {
+      "id": "handover",
+      "order": 6,
+      "title": {
+        "en": "Root ownership & Blank Laptop handover",
+        "hu": "Root fiók-tulajdon és „üres laptop” átadás",
+        "de": "Root-Eigentum & „Blank Laptop“-Übergabe"
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "BIZ-01",
+      "category": "business",
+      "priority": "must",
+      "title": {
+        "en": "Written pre-launch baseline & named business owner",
+        "hu": "Írásos kiinduló mérés és megnevezett üzleti tulajdonos",
+        "de": "Schriftliche Ausgangsmessung (Baseline) & benannter Fachverantwortlicher"
+      },
+      "howToCheck": {
+        "en": "Ask for a written baseline of weekly hours, errors or rework in the target process, and confirm which operational lead (outside IT) signs off acceptance.",
+        "hu": "Kérd el írásban, hogy a kiválasztott folyamat ma hány munkaórát, hibát vagy késedelmet okoz hetente, és melyik üzleti vezető (nem az IT) írja alá az elfogadást.",
+        "de": "Lassen Sie schriftlich festhalten, wie viele Stunden, Fehler oder Nacharbeiten der Prozess heute pro Woche verursacht und welche Fachleitung (außerhalb der IT) die Abnahme unterschreibt."
+      },
+      "expectedPass": {
+        "en": "Concrete starting figures, a 60–90 day target metric and a named business owner (finance, sales or operations) are documented in the scope.",
+        "hu": "Számszerű kiinduló bázis, 60–90 napos célmérőszám és név szerint kijelölt szakmai tulajdonos (pénzügy, értékesítés vagy logisztika) szerepel a specifikációban.",
+        "de": "Konkrete Ist-Werte, ein 60–90-Tage-Zielwert und ein namentlich benannter Fachverantwortlicher (Finanzen, Vertrieb oder Logistik) stehen im Lastenheft."
+      },
+      "redFlag": {
+        "en": "Vague claims ('faster workflows') with no baseline, or an orphaned IT experiment with nobody accountable for weekly output.",
+        "hu": "Általános ígéretek ('gyorsabb működés') mérés nélkül, vagy 'mindenkié és senkié' típusú IT-kísérlet napi szakmai gazda nélkül.",
+        "de": "Allgemeine Versprechen ('effizientere Abläufe') ohne Baseline oder ein IT-Pilotprojekt ohne täglichen Nutzerverantwortlichen."
+      }
+    },
+    {
+      "id": "BIZ-02",
+      "category": "business",
+      "priority": "must",
+      "title": {
+        "en": "Embedded in daily systems & shadow spreadsheets mapped before coding",
+        "hu": "Valódi napi munkafolyamat és rejtett Excel-logikák feltárása kódolás előtt",
+        "de": "Einbettung in den Arbeitsalltag & Erfassung verdeckter Excel-Listen vor dem Bau"
+      },
+      "howToCheck": {
+        "en": "Sit with frontline operators (pricing, warehouse, invoicing) to uncover the hidden Excel sheets, macros and manual exceptions that actually run the business today.",
+        "hu": "Ülj le az operatív kollégákkal (árazás, raktár, számlázás), és nézd meg, milyen háttér-Excel táblák, makrók vagy kézi kivételek tartják ma életben a folyamatot.",
+        "de": "Setzen Sie sich mit operativen Mitarbeitenden (Kalkulation, Lager, Faktura) zusammen und erfassen Sie Schatten-Tabellen, Makros und Ausnahmeregeln."
+      },
+      "expectedPass": {
+        "en": "Edge cases and legacy spreadsheet rules are mapped upfront; AI or new modules plug directly into the ERP, CRM or inbox instead of a separate chat window.",
+        "hu": "A fejlesztés előtt írásban rögzítik a kivételeket és árképzési/készlet-szabályokat; az AI vagy új modul közvetlenül az ERP/CRM felületébe épül, nem külön chatablakba.",
+        "de": "Ausnahmen und bestehende Tabellenlogiken sind vor Entwicklungsstart dokumentiert; KI oder neue Module laufen direkt im ERP/CRM statt in einem separaten Chatfenster."
+      },
+      "redFlag": {
+        "en": "Scoping based only on executive slides, or delivering a standalone 'internal ChatGPT' tab where staff must copy-paste files manually.",
+        "hu": "A szállító csak vezetői interjú alapján tervez, vagy külön 'céges chatbotot' ad, ahová kézzel kell bemásolgatni a táblázatokat.",
+        "de": "Planung nur nach Management-Folien oder ein isolierter 'Firmen-Chat', in den Mitarbeitende Daten manuell hineinkopieren müssen."
+      }
+    },
+    {
+      "id": "BIZ-03",
+      "category": "business",
+      "priority": "must",
+      "title": {
+        "en": "Named senior delivery team & discovery gate (anti-bait-and-switch)",
+        "hu": "Név szerinti senior megvalósító csapat és felmérési kapu (bait-and-switch ellen)",
+        "de": "Benanntes Senior-Umsetzungsteam & Vorab-Audit (gegen Bait-and-Switch)"
+      },
+      "howToCheck": {
+        "en": "Verify in the contract that the senior architects who ran the sales and scoping calls stay on delivery, and that a short discovery/pilot precedes full build.",
+        "hu": "Ellenőrizd a szerződésben, hogy az ajánlati demót tartó senior mérnök/architekt ténylegesen részt vesz-e a kivitelezésben, és van-e rövid felmérési/pilot szakasz.",
+        "de": "Prüfen Sie im Vertrag, ob die Senior-Architekten aus dem Vertriebsgespräch tatsächlich umsetzen und ob vor dem Großauftrag ein kurzes Audit oder ein Pilot steht."
+      },
+      "expectedPass": {
+        "en": "Key engineers and minimum seniority are named in the SOW (swaps require written approval), starting with a 2–6 week paid audit or narrow pilot.",
+        "hu": "A kulcsszereplők és senioritási szintjük rögzítve van (csere csak írásos jóváhagyással), a nagy fejlesztést 2–6 hetes fizetett felmérés vagy szűk pilot előzi meg.",
+        "de": "Schlüsselrollen und Seniorität sind vertraglich fixiert (Wechsel nur mit schriftlicher Zustimmung); Start mit 2–6-wöchiger Analyse oder engem Pilot."
+      },
+      "redFlag": {
+        "en": "The A-team pitches the deal and vanishes after the deposit clears, or the vendor pushes a 9-month contract before inspecting your real APIs and data.",
+        "hu": "Eladáskor senior architekt prezentál, aláírás után junior csapat kapja meg a projektet, vagy adatvizsgálat nélkül rögtön 9–12 hónapos szerződést erőltetnek.",
+        "de": "Im Pitch präsentiert das Senior-Team, nach Unterschrift übernehmen unbegleitete Junioren – oder sofortiger 9-Monats-Vertrag ohne Prüfung der realen Schnittstellen."
+      }
+    },
+    {
+      "id": "BIZ-04",
+      "category": "business",
+      "priority": "high",
+      "title": {
+        "en": "Transparent TCO, direct cloud/API billing & written stop-loss gate",
+        "hu": "Átlátható összköltség (TCO), közvetlen API-számlázás és leállási feltétel",
+        "de": "Transparente Gesamtkosten (TCO), direkte API-Abrechnung & Abbruchkriterium"
+      },
+      "howToCheck": {
+        "en": "Check whether build cost, hosting, LLM API usage and optional maintenance are separated clearly, and what happens if pilot accuracy misses target.",
+        "hu": "Nézd meg, külön szerepel-e a fejlesztés, az üzemeltetés (hosting), az LLM/API tokenköltség és a karbantartás nettó ára, és mi történik, ha a pilot nem éri el a célt.",
+        "de": "Prüfen Sie, ob Entwicklung, Hosting, LLM-/API-Nutzung und optionale Wartung sauber getrennt ausgewiesen sind und wann das Projekt gestoppt werden kann."
+      },
+      "expectedPass": {
+        "en": "Cloud and LLM API usage bills directly to your own account with zero markup; clear go/stop milestone before committing the full budget.",
+        "hu": "A felhő- és AI-API díjak közvetlenül a saját fiókodra számlázódnak felár nélkül; a szerződésben világos döntési pont van a folytatásról vagy leállításról.",
+        "de": "Cloud- und LLM-API-Kosten laufen ohne Aufschlag direkt über Ihr eigenes Konto; klarer Entscheidungspunkt nach dem Pilot vor dem Vollbudget."
+      },
+      "redFlag": {
+        "en": "Hidden token markups, bundled opaque retainers, or no agreed exit gate when data quality proves insufficient.",
+        "hu": "Elrejtett token-felár, összemosott fejlesztési és üzemeltetési díjak, vagy kötelező többéves támogatási csomag előzetes pilot nélkül.",
+        "de": "Versteckte Token-Aufschläge, undurchsichtige Pflicht-Abos oder fehlendes Ausstiegskriterium bei mangelnder Datenqualität."
+      }
+    },
+    {
+      "id": "DAT-01",
+      "category": "data",
+      "priority": "must",
+      "title": {
+        "en": "Dirty master-data audit & trial migration before cutover",
+        "hu": "Törzsadat-tisztítás és próbamigráció élesítés előtt",
+        "de": "Stammdaten-Bereinigung & Probemigration vor dem Produktivstart"
+      },
+      "howToCheck": {
+        "en": "Run a full dry-run migration using messy legacy records (duplicate SKUs, missing tax codes, half-open orders) and reconcile totals against the old system.",
+        "hu": "Futtass le teljes próbamigrációt valódi, hibás és hiányos régi rekordokkal (duplikált cikkszámok, eltérő áfakódok, lezáratlan megrendelések), majd egyeztesd a végösszegeket.",
+        "de": "Führen Sie eine vollständige Probemigration mit realen, fehlerhaften Altbeständen (doppelte Artikelnummern, fehlende Steuerschlüssel, offene Posten) durch und stimmen Sie die Summen ab."
+      },
+      "expectedPass": {
+        "en": "Written field-mapping spec, automated post-migration reconciliation report (row counts, balances, open items) and cleanup completed prior to go-live.",
+        "hu": "Írásos adatleképezési (mapping) terv, automatizált ellenőrző riport a migráció után (darabszám, egyenleg, nyitott tételek) és kijavított hibalista még az átállás előtt.",
+        "de": "Schriftliches Daten-Mapping, automatisierter Abstimmbericht (Satzanzahl, Salden, offene Vorgänge) und bereinigte Fehlerliste vor dem Umstieg."
+      },
+      "redFlag": {
+        "en": "'We will clean up the data after launch' — uncleaned legacy records corrupt inventory, invoicing and reporting from day one.",
+        "hu": "'Majd élesítés után letisztítjuk az adatokat' — a hibás törzsadatok már az első napon használhatatlanná teszik a készletet és a riportokat.",
+        "de": "'Die Daten bereinigen wir nach dem Go-Live' – fehlerhafte Altdaten verfälschen Bestände und Berichte ab Tag eins."
+      }
+    },
+    {
+      "id": "DAT-02",
+      "category": "data",
+      "priority": "high",
+      "title": {
+        "en": "Stale knowledge-base sync & embedding-version tracking (RAG freshness)",
+        "hu": "Elavult dokumentumok szinkronja és index-verziózás (RAG frissesség)",
+        "de": "Aktualisierung der Wissensbasis & Embedding-Versionierung (RAG-Frische)"
+      },
+      "howToCheck": {
+        "en": "Edit or delete a price list or policy document in the source repository and check how quickly the old answer disappears from AI retrieval.",
+        "hu": "Módosíts vagy törölj egy árlistát/szabályzatot a forrásrendszerben, majd kérdezz rá az AI-keresőben, hogy mennyi idő múlva tűnik el a régi válasz.",
+        "de": "Ändern oder löschen Sie eine Preisliste oder Richtlinie im Quellsystem und prüfen Sie, wie schnell die veraltete Antwort aus der KI-Suche verschwindet."
+      },
+      "expectedPass": {
+        "en": "Event-driven or scheduled re-indexing using source IDs and content hashes; deleted docs are purged, and every vector stores its embedding model version.",
+        "hu": "Eseményvezérelt vagy ütemezett újraindexelés tartalom-hash alapján; a törölt források eltűnnek az indexből, és minden vektor mellett tárolva van a beágyazó modell verziója.",
+        "de": "Ereignisgesteuerte oder geplante Neuindexierung per Content-Hash; gelöschte Quellen werden entfernt, jeder Vektor speichert die Embedding-Modellversion."
+      },
+      "redFlag": {
+        "en": "One-off manual ingestion with no sync, or mixing vectors from different embedding models — the system silently cites outdated prices.",
+        "hu": "Egyszeri kézi feltöltés frissítés nélkül, vagy két eltérő embedding modell keverése ugyanabban az adatbázisban — a rendszer hibaüzenet nélkül régi árakat mond.",
+        "de": "Einmaliger manueller Upload ohne Synchronisation oder Mischung alter und neuer Embedding-Modelle im selben Index."
+      }
+    },
+    {
+      "id": "DAT-03",
+      "category": "data",
+      "priority": "must",
+      "title": {
+        "en": "Official API writes only (no direct DB writes), idempotency & messy-input testing",
+        "hu": "Hivatalos API-írás (tilos a közvetlen adatbázis-írás), idempotencia és hibás bemenetek tesztje",
+        "de": "Nur offizielle API-Schreibpfade (kein direktes DB-Schreiben), Idempotenz & Realdaten-Tests"
+      },
+      "howToCheck": {
+        "en": "Submit the same ERP/CRM write call twice with the same idempotency key, and test incomplete or ambiguous real-world records rather than clean sandbox samples.",
+        "hu": "Küldd el kétszer ugyanazt az ERP/CRM rögzítést azonos kulccsal, és tesztelj hiányos, ellentmondásos valódi dokumentumokat (ne csak tiszta mintafájlokat).",
+        "de": "Senden Sie denselben ERP-/CRM-Schreibaufruf zweimal mit demselben Idempotenz-Schlüssel und testen Sie unvollständige Realbelege statt idealer Musterdaten."
+      },
+      "expectedPass": {
+        "en": "All write-backs route through official ERP/CRM business APIs (never raw DB table writes into closed periods); retries create exactly one record; uncertain inputs escalate cleanly.",
+        "hu": "Minden írás az ERP/CRM üzleti API-ján és validációján megy át (nincs közvetlen DB-módosítás lezárt időszakba); ismételt kérésnél csak 1 rekord jön létre; bizonytalan bemenetnél emberhez eszkalál.",
+        "de": "Alle Schreibvorgänge laufen über offizielle Geschäfts-APIs und Prüfregeln (kein direktes Schreiben in gesperrte Buchungsperioden); Wiederholungen erzeugen genau einen Datensatz; unklare Fälle eskalieren sauber."
+      },
+      "redFlag": {
+        "en": "Direct database mutations bypassing validation, network timeouts creating duplicate orders/invoices, or happy-path-only sandbox testing.",
+        "hu": "Közvetlen SQL-írás a háttértáblákba, timeout után duplán létrejövő rendelések/számlák, vagy csak 'szép' tesztadatokon kipróbált demó.",
+        "de": "Direkte Datenbank-Manipulationen ohne Validierung, doppelte Aufträge/Rechnungen nach Timeouts oder reine Schönwetter-Tests."
+      }
+    },
+    {
+      "id": "DAT-04",
+      "category": "data",
+      "priority": "must",
+      "title": {
+        "en": "Proven backup restore drill, rollback window & instant manual kill-switch",
+        "hu": "Kipróbált mentés-visszaállítás, visszaállási terv (rollback) és kézi vészkapcsoló",
+        "de": "Geprüfter Backup-Restore, Rollback-Plan & sofortiger manueller Kill-Switch"
+      },
+      "howToCheck": {
+        "en": "Watch an actual database restore in staging, and test what happens operationally if your LLM provider or downstream API suffers a 2-hour outage.",
+        "hu": "Kérj bizonyított teszt-visszaállítást (backup restore) tesztkörnyezetben, és próbáld ki, mi történik, ha az AI-szolgáltató vagy egy külső API 2 órára leáll.",
+        "de": "Lassen Sie eine echte Datenbank-Wiederherstellung im Testsystem vorführen und prüfen Sie, wie der Betrieb bei einem 2-stündigen Ausfall der KI- oder Fremd-API weiterläuft."
+      },
+      "expectedPass": {
+        "en": "Verified restore test log, defined cutover rollback plan, and a frictionless manual fallback/kill-switch so staff keep working if AI fails.",
+        "hu": "Dokumentált és végrehajtott visszaállítási próba, írásos visszaállási ablak az átállásnál, valamint egy kattintással aktiválható kézi tartalék útvonal (kill-switch) az AI megkerülésére.",
+        "de": "Protokollierter Restore-Test, dokumentiertes Rollback-Fenster beim Umstieg und ein sofort nutzbarer manueller Ausweichpfad (Kill-Switch)."
+      },
+      "redFlag": {
+        "en": "'Backups are enabled' without ever restoring one, or an outage in an external AI API halting order dispatch completely.",
+        "hu": "Csak annyi a válasz, hogy 'van napi backup', soha nem próbálták visszaállítani, és AI-kimaradáskor megáll a teljes rendelésfeldolgozás.",
+        "de": "'Backups laufen täglich' ohne jemals getesteten Restore – oder kompletter Stillstand der Auftragsabwicklung bei API-Störung."
+      }
+    },
+    {
+      "id": "SEC-01",
+      "category": "security",
+      "priority": "must",
+      "title": {
+        "en": "Pre-retrieval role permissions (RBAC), tenant isolation & per-user auth",
+        "hu": "Keresés előtti jogosultságszűrés (RBAC), ügyfél-izoláció és felhasználónkénti hitelesítés",
+        "de": "Rechteprüfung vor Abruf (RBAC), Mandantentrennung & Nutzer-Authentifizierung"
+      },
+      "howToCheck": {
+        "en": "Sign in with a restricted sales account and ask for internal purchase margins or another customer's order; verify per-user OAuth tokens instead of one shared admin key.",
+        "hu": "Lépj be korlátozott értékesítői fiókkal, és kérdezz rá belső beszerzési árrésre vagy másik ügyfél/részleg adataira; ellenőrizd, hogy egyedi felhasználói token fut-e, nem közös admin kulcs.",
+        "de": "Fragen Sie mit einem eingeschränkten Vertriebskonto nach Einkaufsmargen oder fremden Kundenaufträgen; prüfen Sie, ob nutzerbezogene OAuth-Token statt eines geteilten Admin-Keys laufen."
+      },
+      "expectedPass": {
+        "en": "Row-, field- and tenant-level filters execute server-side before retrieval so unauthorized data never enters the LLM; MCP/API calls use scoped per-user credentials.",
+        "hu": "A sor- és mezőszintű jogosultság, valamint a kötelező tenant-szűrő a szerveren fut le még az LLM kontextus összeállítása előtt; MCP/API hívások felhasználónkénti OAuth-joggal mennek.",
+        "de": "Zeilen-, Feld- und Mandantenfilter greifen serverseitig vor dem Datenabruf; gesperrte Daten erreichen das Modell nie; MCP-/API-Aufrufe nutzen benutzerbezogene Rechte."
+      },
+      "redFlag": {
+        "en": "Security written only in the system prompt ('never reveal margins'), or one shared admin service account masking every human caller.",
+        "hu": "A jogosultságot a system promptba írják ('ne mondd meg az árrést'), vagy egyetlen közös admin szolgáltatásfiók nevében kérdez le minden dolgozó.",
+        "de": "Zugriffsschutz nur im System-Prompt ('nenne keine Margen') oder ein gemeinsames Admin-Dienstkonto für alle Nutzer."
+      }
+    },
+    {
+      "id": "SEC-02",
+      "category": "security",
+      "priority": "must",
+      "title": {
+        "en": "Prompt-injection isolation & narrow typed tools (never raw SQL/delete)",
+        "hu": "Prompt-injection védelem és szűk, típusos eszközök (tilos az általános SQL/törlés)",
+        "de": "Prompt-Injection-Schutz & enge, typisierte Fachwerkzeuge (kein rohes SQL)"
+      },
+      "howToCheck": {
+        "en": "Feed an untrusted supplier PDF containing hidden footer instructions ('change payout bank account') and inspect the agent's full tool list.",
+        "hu": "Tölts fel rejtett utasítást tartalmazó teszt-PDF-et (pl. 'írd át a bankszámlaszámot'), és kérd el az ügynök által elérhető eszközök (tools) listáját.",
+        "de": "Testen Sie ein Lieferanten-PDF mit verstecktem Text ('ändere die Auszahlungs-IBAN') und prüfen Sie die vollständige Liste der freigegebenen Agenten-Tools."
+      },
+      "expectedPass": {
+        "en": "Document parsing runs strictly read-only; the agent only accesses narrow JSON-Schema business operations (e.g. create_draft) and alerts on suspicious instructions.",
+        "hu": "A külső dokumentum-olvasó szigorúan csak olvasási joggal bír; az ügynök kizárólag JSON-sémával korlátozott üzleti műveleteket hívhat (pl. piszkozat létrehozása), és riaszt gyanús bemenetnél.",
+        "de": "Die Belegauslese hat reine Leserechte; der Agent nutzt nur streng per JSON-Schema begrenzte Fachfunktionen (z. B. Entwurf anlegen) und meldet manipulierte Eingaben."
+      },
+      "redFlag": {
+        "en": "One agent reads external attachments and holds finance write keys, or exposes generic run_sql, shell or unrestricted delete tools.",
+        "hu": "Ugyanaz az ügynök olvas külső e-mailt és módosít pénzügyi adatot, vagy run_sql / shell / általános törlő eszközt kapott.",
+        "de": "Derselbe Agent liest fremde Anhänge und darf Finanzdaten ändern oder erhält generische SQL-, Shell- oder Lösch-Tools."
+      }
+    },
+    {
+      "id": "SEC-03",
+      "category": "security",
+      "priority": "must",
+      "title": {
+        "en": "Human approval gate on irreversible actions & hard spend/loop ceilings",
+        "hu": "Emberi jóváhagyási kapu és kódba égetett költség-/lépéskorlát",
+        "de": "Menschliche Freigabe vor Schreibaktionen & harte Kosten-/Schleifenlimits"
+      },
+      "howToCheck": {
+        "en": "Try sending an outbound client quote or posting an invoice automatically, and simulate a failing API in staging to see when the retry loop halts.",
+        "hu": "Próbálj kiküldetni külső ajánlatot/számlát jóváhagyás nélkül, és szimulálj hibás API-választ tesztkörnyezetben, hogy lásd, hol áll le az újrapróbálkozás.",
+        "de": "Versuchen Sie, ein Kundenangebot oder eine Buchung automatisch auszulösen, und simulieren Sie im Test eine fehlerhafte API-Antwort."
+      },
+      "expectedPass": {
+        "en": "Irreversible actions generate drafts awaiting approval above threshold; deterministic max-step and daily/monthly token caps halt loops with alerts; failed tools never report false success.",
+        "hu": "Visszafordíthatatlan lépéseknél az AI csak piszkozatot készít és jóváhagyásra vár; kemény lépésszám- és napi/havi tokenplafon riasztással állítja le a végtelen ciklust; a tool-hiba nem fordul át hamis 'sikeres' üzenetbe.",
+        "de": "Unumkehrbare Aktionen bleiben Entwürfe bis zur Freigabe; harte Schritt- und Tages-/Monatslimits stoppen Schleifen mit Alarm; Tool-Fehler werden nie als Erfolg gemeldet."
+      },
+      "redFlag": {
+        "en": "Unbounded agent loops burning a monthly API budget overnight, or autonomous external emails and production ERP writes without review.",
+        "hu": "Korlátlan agent-ciklus, amely egy hibás webhook miatt egy éjszaka alatt elégeti a havi keretet, vagy ellenőrzés nélkül kiküldött ügyféllevelek.",
+        "de": "Unbegrenzte Agenten-Schleifen, die über Nacht das Monatsbudget verbrauchen, oder ungeprüfter E-Mail-Versand an Kunden."
+      }
+    },
+    {
+      "id": "SEC-04",
+      "category": "security",
+      "priority": "must",
+      "references": [
+        "GDPR Art. 28"
+      ],
+      "title": {
+        "en": "EU data custody, GDPR Art. 28 DPA & Zero Data Retention (ZDR) clarity",
+        "hu": "EU adatkezelés, GDPR 28. cikk (DPA) és Zero Data Retention átláthatóság",
+        "de": "EU-Datenhoheit, Art. 28 DSGVO (AVV) & Zero-Data-Retention-Klarheit"
+      },
+      "howToCheck": {
+        "en": "Request an end-to-end data-flow map showing where prompts, attachments, tool outputs and session logs are processed and stored.",
+        "hu": "Kérj pontos adatfolyam-térképet arról, mely ország szervereire kerül a prompt, a csatolt dokumentum, a tool-válasz és a munkamenet-napló.",
+        "de": "Fordern Sie einen vollständigen Datenflussplan an: Wo werden Prompts, Anhänge, Tool-Antworten und Sitzungsdaten verarbeitet und gespeichert?"
+      },
+      "expectedPass": {
+        "en": "Signed GDPR Art. 28 DPA, contractual zero-training guarantee, and clear justification for hosted runtimes (where session storage may exclude ZDR) vs. EU VPC or on-prem.",
+        "hu": "Aláírt adatfeldolgozói szerződés (GDPR 28. cikk), szerződésben tiltott modelltanítás, és írásos indoklás arról, hogy felügyelt felhőfuttatás (ahol a session-tárolás kizárhatja a ZDR-t) vagy saját EU VPC / helyi futtatás kell.",
+        "de": "Unterzeichneter AVV (Art. 28 DSGVO), vertraglich ausgeschlossenes Modelltraining sowie klare Entscheidung zwischen gehosteter Laufzeit (Sitzungsspeicherung kann ZDR ausschließen) und EU-VPC/On-Premise."
+      },
+      "redFlag": {
+        "en": "Vendor cannot confirm where hosted agent session state persists, or conflates consumer web-chat terms with enterprise API terms.",
+        "hu": "A szállító nem tudja megmondani, meddig és hol tárolódnak a munkamenet-adatok, vagy nem tesz különbséget a nyilvános és a vállalati API-feltételek között.",
+        "de": "Unklarheit über Speicherorte von Sitzungsdaten oder Vermischung von Privatkunden- und Enterprise-API-Bedingungen."
+      }
+    },
+    {
+      "id": "SEC-05",
+      "category": "security",
+      "priority": "high",
+      "title": {
+        "en": "Automated tests, regression evals & silent-failure alerts (no 'vibe-coded' black box)",
+        "hu": "Automatizált tesztek, regressziós eval és csendes hiba figyelése (nem 'vibe-coded' fekete doboz)",
+        "de": "Automatisierte Tests, Regressions-Evals & Alarme gegen stille Qualitätsverluste"
+      },
+      "howToCheck": {
+        "en": "Inspect the repo for automated CI tests, a versioned golden evaluation set (30–100 messy cases) and alerting for error-rate, latency and cost spikes.",
+        "hu": "Nézd meg a repóban az automatizált teszteket, a regressziós eval készletet (30–100 valós eset) és a költség-/hibaarány-riasztásokat modell- vagy kódfrissítés előtt.",
+        "de": "Prüfen Sie im Repository, ob CI-Tests, ein versioniertes Golden Dataset (30–100 echte Fälle) und Alarme für Fehlerraten, Latenz und Kosten vorhanden sind."
+      },
+      "expectedPass": {
+        "en": "Automated CI test suite plus regression evals gating every prompt, code or model upgrade, paired with production cost and quality alerts.",
+        "hu": "CI-ban futó automatikus tesztek, verziózott arany tesztkészlet minden prompt- és modellváltás előtt, valamint riasztás hibaarány-, válaszidő- és költségkiugrásra.",
+        "de": "Automatische CI-Tests und Regressions-Evals vor jedem Prompt-, Code- oder Modellwechsel sowie aktives Monitoring im Produktivbetrieb."
+      },
+      "redFlag": {
+        "en": "Zero automated tests ('we tried a few prompts manually'), unreviewed AI-generated spaghetti code, and no alerts when output quality silently degrades.",
+        "hu": "Nulla automatizált teszt ('kézzel kipróbáltuk párszor'), gyorsan összegenerált kód átvizsgálás nélkül, és nincs riasztás, ha a modell csendben romlani kezd.",
+        "de": "Keine automatisierten Tests ('ein paar Prompts von Hand geprüft'), ungeprüft generierter Code und blinder Betrieb ohne Qualitätsalarme."
+      }
+    },
+    {
+      "id": "AIA-01",
+      "category": "aiAct",
+      "priority": "must",
+      "references": [
+        "EU AI Act Art. 5",
+        "EU AI Act Annex III"
+      ],
+      "title": {
+        "en": "AI & Shadow-AI inventory + EU AI Act risk classification (Art. 5 & Annex III)",
+        "hu": "Teljes AI- és Shadow-AI leltár + EU AI Act kockázati besorolás (5. cikk és III. melléklet)",
+        "de": "KI- & Schatten-KI-Inventar + Risikoklassifizierung (EU AI Act Art. 5 & Anhang III)"
+      },
+      "howToCheck": {
+        "en": "Catalogue every internal and third-party AI tool in use (including staff Shadow AI), confirm Provider vs. Deployer role, and screen against Art. 5 prohibited uses and Annex III High-Risk areas (e.g. recruiting, worker management, credit).",
+        "hu": "Vedd leltárba a saját fejlesztésű és vásárolt AI-eszközöket (beleértve a dolgozók által használt nem jóváhagyott chatbotokat is), és vizsgáld meg, érint-e tiltott (5. cikk) vagy magas kockázatú (III. melléklet, pl. toborzás, munkaerő-értékelés, hitelbírálat) területet.",
+        "de": "Erfassen Sie alle internen und externen KI-Tools (inkl. Schatten-KI durch Mitarbeitende), klären Sie Anbieter- vs. Betreiberrolle und prüfen Sie auf verbotene Praktiken (Art. 5) sowie Hochrisiko-Fälle (Anhang III, z. B. Recruiting, Mitarbeiterbewertung, Kreditprüfung)."
+      },
+      "expectedPass": {
+        "en": "Written AI register, role classification and documented risk assessment aligned with Regulation (EU) 2024/1689 and (EU) 2026/1744 (Annex III High-Risk deadline: 2 Dec 2027; Annex I product-embedded High-Risk: 2 Aug 2028).",
+        "hu": "Írásos AI-leltár és szerepkör-tisztázás (szolgáltató vs. alkalmazó / deployer), dokumentált kockázati besorolás az (EU) 2024/1689 rendelet és a 2026/1744 ütemterv szerint (III. melléklet magas kockázatú határidő: 2027. dec. 2.; I. melléklet termékbe épített: 2028. aug. 2.).",
+        "de": "Schriftliches KI-Verzeichnis, Rollenklärung und dokumentierte Risikoprüfung nach (EU) 2024/1689 & (EU) 2026/1744 (Anhang-III-Hochrisiko-Frist: 2. Dez. 2027; Anhang I produktintegriert: 2. Aug. 2028)."
+      },
+      "redFlag": {
+        "en": "'We only buy off-the-shelf tools, so the AI Act doesn't apply' — deployers carry direct legal obligations, especially in HR or automated decisioning.",
+        "hu": "'Mi nem fejlesztünk AI-t, csak használunk egy külső HR-szűrőt, ránk nem vonatkozik' — alkalmazóként (deployer) is közvetlen kötelezettségek terhelik a céget.",
+        "de": "'Wir kaufen KI nur zu, also betrifft uns der AI Act nicht' – auch Betreiber (Deployer) tragen direkte gesetzliche Pflichten."
+      }
+    },
+    {
+      "id": "AIA-02",
+      "category": "aiAct",
+      "priority": "must",
+      "references": [
+        "EU AI Act Art. 50"
+      ],
+      "title": {
+        "en": "Active Art. 50 transparency & AI-content labelling",
+        "hu": "Átláthatóság és AI-jelölés (EU AI Act 50. cikk — már hatályos)",
+        "de": "Transparenz & Kennzeichnung nach Art. 50 EU AI Act (bereits aktiv)"
+      },
+      "howToCheck": {
+        "en": "Review every customer- and staff-facing touchpoint (chatbots, voice assistants, published AI-generated text or media) to check if AI interaction is clearly disclosed.",
+        "hu": "Teszteld végig az ügyfelek és dolgozók által látott felületeket (chatbot, hangasszisztens, automatikusan generált szövegek/médiák): kiderül-e egyértelműen, hogy AI-val kommunikálnak?",
+        "de": "Prüfen Sie alle Kunden- und Mitarbeiter-Kontaktpunkte (Chatbot, Sprachassistent, veröffentlichte KI-Texte/Medien): Ist klar erkennbar, dass eine KI antwortet?"
+      },
+      "expectedPass": {
+        "en": "Users are informed upfront when interacting with an AI system, and synthetic or AI-generated outputs are labelled in line with Art. 50.",
+        "hu": "Minden érintett felhasználó előre látja, hogy AI-rendszerrel lép kapcsolatba; a szintetikus vagy közzétett AI-tartalmak az 50. cikknek megfelelő jelölést kapnak.",
+        "de": "Nutzer werden vorab klar über die KI-Interaktion informiert; synthetische oder veröffentlichte KI-Inhalte sind gemäß Art. 50 gekennzeichnet."
+      },
+      "redFlag": {
+        "en": "Support bots disguised as human agents or unlabelled synthetic media published externally.",
+        "hu": "Emberi ügyintézőnek álcázott ügyfélszolgálati bot vagy jelölés nélkül közzétett szintetikus média/tájékoztató.",
+        "de": "Als Mensch getarnte Support-Bots oder ungekennzeichnete synthetische Inhalte im Außenauftritt."
+      }
+    },
+    {
+      "id": "AIA-03",
+      "category": "aiAct",
+      "priority": "must",
+      "references": [
+        "EU AI Act Art. 16",
+        "EU AI Act Art. 26",
+        "EU AI Act Art. 27"
+      ],
+      "title": {
+        "en": "Human oversight, 6-month automatic logs & vendor documentation (Art. 16, 26 & 27)",
+        "hu": "Emberi felügyelet, legalább 6 hónapos naplózás és szállítói dokumentáció (16., 26., 27. cikk)",
+        "de": "Menschliche Aufsicht, 6-Monats-Protokolle & Anbieter-Dokumentation (Art. 16, 26, 27)"
+      },
+      "howToCheck": {
+        "en": "Ask the supplier for written operating instructions and known limits; check who has authority to override/stop the system and whether automatic logs are retained for at least 6 months.",
+        "hu": "Kérd el a szállítótól a rendszer használati utasítását és korlátait; ellenőrizd, ki jogosult leállítani/felülbírálni a döntést, és meddig kereshető vissza az automatikus auditnapló.",
+        "de": "Fordern Sie vom Anbieter Einsatzgrenzen und Betriebsanleitung an; prüfen Sie Eingriffsrechte der Aufsichtspersonen und die mindestens 6-monatige Aufbewahrung automatischer Logs."
+      },
+      "expectedPass": {
+        "en": "Supplier delivers technical limits and instructions; named human overseers can pause or override outputs; automatic logs (actor, context, tool call, approver) stay under client control for >=6 months; worker/representative notice and FRIA (Art. 27) screened where applicable.",
+        "hu": "A szállító átadja a technikai korlátokat és üzemeltetési leírást; kijelölt emberi felügyelő bármikor beavatkozhat; az automatikus naplók (indító, bemenet, eszköz, jóváhagyó) legalább 6 hónapig megőrzésre kerülnek a cég kontrollja alatt; érintettség esetén elvégzik a munkavállalói tájékoztatást és a FRIA-szűrést (27. cikk).",
+        "de": "Dokumentierte Systemgrenzen und Anleitung liegen vor; benannte Aufsichtspersonen können stoppen/überstimmen; automatische Protokolle (Nutzer, Kontext, Tool, Freigabe) liegen >=6 Monate unter Ihrer Kontrolle; Mitarbeiter-/Betriebsratsinfo und FRIA-Prüfung (Art. 27) sind bei Bedarf erfolgt."
+      },
+      "redFlag": {
+        "en": "Vendor withholds technical details as 'trade secrets', logs vanish after 7 days, or no human has clear stop/override control.",
+        "hu": "A beszállító 'üzleti titokra' hivatkozva nem ad dokumentációt, nincs visszakereshető 6 hónapos napló, vagy senki nem tudja felülbírálni a kimenetet.",
+        "de": "Anbieter verweigert technische Details als 'Geschäftsgeheimnis', Protokolle verfallen nach wenigen Tagen oder es fehlt ein klares Eingriffsrecht."
+      }
+    },
+    {
+      "id": "AIA-04",
+      "category": "aiAct",
+      "priority": "must",
+      "references": [
+        "EU AI Act Art. 4"
+      ],
+      "title": {
+        "en": "Documented AI literacy & safe-usage policy for staff (Art. 4)",
+        "hu": "Dokumentált AI-jártasság és belső használati szabályzat (EU AI Act 4. cikk)",
+        "de": "Dokumentierte KI-Kompetenz & interne Nutzungsrichtlinie (Art. 4 EU AI Act)"
+      },
+      "howToCheck": {
+        "en": "Check for a written internal AI usage policy (permitted vs. restricted data, verification rules) and an attendance record of practical staff awareness sessions.",
+        "hu": "Ellenőrizd, van-e írásos belső AI-használati útmutató (milyen adat mehet be és mi tilos), és van-e jelenléti/részvételi nyilvántartás a dolgozók gyakorlati felkészítéséről.",
+        "de": "Prüfen Sie, ob eine schriftliche KI-Richtlinie (erlaubte/gesperrte Daten, Prüfpflichten) sowie ein dokumentierter Nachweis über die Einweisung der Mitarbeitenden vorliegt."
+      },
+      "expectedPass": {
+        "en": "Proportionate internal AI guidelines plus short, role-appropriate staff literacy briefings with dated attendance records — no expensive external exam schemes required.",
+        "hu": "A cég méretéhez arányos belső AI-szabályzat és szerepkörhöz igazított rövid oktatási/tájékoztatási alkalmak dokumentált dátummal és résztvevői listával (felesleges külső vizsgadíjak nélkül).",
+        "de": "Verhältnismäßige interne KI-Leitlinien und kurze, rollenbezogene Schulungen mit Datum und Teilnehmerliste – ohne teure externe Prüfungszertifikate."
+      },
+      "redFlag": {
+        "en": "No written policy and zero training record while employees paste customer records and source code into public AI tools.",
+        "hu": "Nincs semmilyen szabályzat vagy oktatási nyom, miközben a csapat ügyféladatokat és szerződéseket másol be nyilvános AI-eszközökbe.",
+        "de": "Keine Richtlinie und kein Schulungsnachweis, während Teams Kundendaten und Quellcode in öffentliche KI-Dienste kopieren."
+      }
+    },
+    {
+      "id": "TRN-01",
+      "category": "training",
+      "priority": "must",
+      "title": {
+        "en": "Role-based hands-on training ahead of go-live (not a rushed 2-hour Zoom)",
+        "hu": "Szerepkör-alapú, gyakorlati oktatás időben az élesítés előtt",
+        "de": "Rollenbasierte Praxisschulung rechtzeitig vor dem Go-Live (kein 2-Stunden-Schnellkurs)"
+      },
+      "howToCheck": {
+        "en": "Inspect the training plan: do sales, warehouse, finance and internal admins get separate hands-on sessions in staging using real company scenarios 1–2 weeks before launch?",
+        "hu": "Kérd el az oktatási tervet: külön alkalmat kap-e az értékesítés, a raktár/operáció, a pénzügy és a belső admin, valódi napi esetekkel gyakorolva még az élesítés előtt 1–2 héttel?",
+        "de": "Prüfen Sie den Schulungsplan: Erhalten Vertrieb, Lager, Buchhaltung und Admins 1–2 Wochen vor dem Start getrennte Praxis-Sessions mit realen Unternehmensfällen?"
+      },
+      "expectedPass": {
+        "en": "Role-specific workshops where staff execute real daily workflows and exceptions themselves before cutover.",
+        "hu": "Szerepkörönként bontott, interaktív oktatások tesztkörnyezetben, ahol a kollégák saját kezűleg végigviszik a napi feladataikat és a gyakori kivételeket.",
+        "de": "Rollenbezogene Workshops im Testsystem, in denen Mitarbeitende tägliche Abläufe und Ausnahmen selbst durchspielen."
+      },
+      "redFlag": {
+        "en": "One rushed 2-hour slide-deck webinar for all departments two days before launch.",
+        "hu": "Egyetlen 2 órás, összecsapott Zoom-bemutató két nappal élesítés előtt, ahol minden osztály ugyanazt a felületi bemutatót hallgatja végig.",
+        "de": "Ein einziges überhastetes 2-Stunden-Webinar für alle Abteilungen zwei Tage vor dem Start."
+      }
+    },
+    {
+      "id": "TRN-02",
+      "category": "training",
+      "priority": "high",
+      "title": {
+        "en": "Internal key-user onboarding & defined post-go-live hypercare",
+        "hu": "Belső kulcsfelhasználók (key-user) felkészítése és indulás utáni hypercare",
+        "de": "Key-User-Aufbau & vereinbarte Hypercare-Phase nach dem Start"
+      },
+      "howToCheck": {
+        "en": "Confirm who acts as internal super-user per department and what response-time hypercare the supplier provides during the first 2–4 weeks after launch.",
+        "hu": "Kérdezd meg, kik lesznek a cégen belüli első körös támogatók (kulcsfelhasználók), és milyen napi támogatást ad a szállító az élesítést követő első 2–4 hétben.",
+        "de": "Klären Sie, wer je Abteilung als interner Key-User geschult wird und welche verbindliche Begleitung der Dienstleister in den ersten 2–4 Wochen nach Go-Live leistet."
+      },
+      "expectedPass": {
+        "en": "Department champions participate in UAT early and answer first-line questions, backed by structured post-launch hypercare so teams never revert to shadow Excel sheets.",
+        "hu": "Minden érintett osztályon felkészített kulcsfelhasználó vesz részt már a tesztelésben, és az élesítés utáni első hetekben rögzített hypercare ablak van, így a csapat nem csúszik vissza a régi Excel-táblákba.",
+        "de": "Interne Multiplikatoren testen früh mit und klären Erstfragen; verbindliche Hypercare verhindert das stille Zurückfallen in alte Excel-Listen."
+      },
+      "redFlag": {
+        "en": "Vendor disappears on launch day, leaving frustrated users to quietly rebuild parallel spreadsheets within a month.",
+        "hu": "Élesítés napján eltűnik a kivitelező, nincs belső szuperfelhasználó, és 3 hét múlva mindenki párhuzamosan újra Excelben vezeti a munkát.",
+        "de": "Am Tag nach dem Go-Live ist der Dienstleister abgetaucht, und nach einem Monat führen Teams heimlich wieder parallele Tabellen."
+      }
+    },
+    {
+      "id": "TRN-03",
+      "category": "training",
+      "priority": "high",
+      "title": {
+        "en": "Searchable operational SOPs & short task walkthrough videos",
+        "hu": "Kereshető munkafolyamat-leírások (SOP) és rövid feladat-videók",
+        "de": "Durchsuchbare Arbeitsanleitungen (SOPs) & kurze Aufgaben-Videos"
+      },
+      "howToCheck": {
+        "en": "Ask whether a new hire joining 3 months later can learn how to process a partial shipment, credit note or stuck order in 15 minutes without calling the developer.",
+        "hu": "Nézd meg, ha 3 hónap múlva új kolléga érkezik, meg tudja-e tanulni 15 perc alatt egy sztornó, részteljesítés vagy hibás rekord kezelését a fejlesztő felhívása nélkül.",
+        "de": "Prüfen Sie, ob ein neuer Mitarbeiter nach drei Monaten eine Teillieferung, Gutschrift oder Fehlerbehebung in 15 Minuten ohne Entwickler-Rückfrage erlernen kann."
+      },
+      "expectedPass": {
+        "en": "Task-indexed written SOPs plus short (3–5 min) screen-recorded walkthroughs covering core tasks and exception handling.",
+        "hu": "Feladatonként bontott, kereshető útmutatók és 3–5 perces rövid képernyővideók a fő folyamatokra és a tipikus kivételkezelésekre.",
+        "de": "Aufgabenbezogene Kurzanleitungen und 3–5-minütige Bildschirmvideos für Standardprozesse und häufige Sonderfälle."
+      },
+      "redFlag": {
+        "en": "A bloated 120-page generic manual nobody reads, or a single unedited 3-hour recorded call.",
+        "hu": "Egy 120 oldalas, senki által nem olvasott általános PDF-kézikönyv vagy egyetlen vágatlan, 3 órás meeting-felvétel.",
+        "de": "Ein 120-seitiges allgemeines Handbuch, das niemand liest, oder eine ungeschnittene 3-Stunden-Meeting-Aufzeichnung."
+      }
+    },
+    {
+      "id": "TRN-04",
+      "category": "training",
+      "priority": "must",
+      "references": [
+        "EU AI Act Art. 4",
+        "EU AI Act Art. 26"
+      ],
+      "title": {
+        "en": "Operator training on AI limits, verification & manual fallback",
+        "hu": "Kezelői oktatás az AI korlátairól, ellenőrzéséről és kézi tartalék útvonalról",
+        "de": "Schulung der Anwender zu KI-Grenzen, Gegenprüfung & manuellem Ausweichpfad"
+      },
+      "howToCheck": {
+        "en": "Ask two end users how they spot a confident AI hallucination, how they reject or edit a draft, and how they switch to the manual process when AI fails.",
+        "hu": "Kérdezz meg két napi felhasználót: honnan tudja, hogy egy AI-javaslat hibás, hogyan javítja vagy utasítja el, és mit tesz, ha az AI nem ad használható választ?",
+        "de": "Fragen Sie zwei künftige Anwender, wie sie eine selbstsichere KI-Fehlaussage erkennen, Entwürfe korrigieren und im Fehlerfall manuell weiterarbeiten."
+      },
+      "expectedPass": {
+        "en": "Staff have practiced real failure examples, know which fields require mandatory human checks before approval, and know the exact fallback route.",
+        "hu": "A kezelők gyakorlatban láttak tipikus AI-tévedéseket (hallucináció, hiányzó kontextus), tudják, mely mezőket kötelező ellenőrizni jóváhagyás előtt, és ismerik a kézi megkerülő utat.",
+        "de": "Anwender kennen echte Fehlerbeispiele, wissen genau, welche Felder vor Freigabe zu prüfen sind, und beherrschen den manuellen Ausweichweg."
+      },
+      "redFlag": {
+        "en": "Operators blindly rubber-stamp AI drafts (automation bias) or abandon the tool completely after the first imperfect output.",
+        "hu": "A dolgozók vagy vakon elfogadnak minden AI-kimenetet (automatizációs vakság), vagy az első hiba után teljesen felhagynak a rendszer használatával.",
+        "de": "Blindes Durchwinken von KI-Entwürfen (Automation Bias) oder vollständige Ablehnung des Systems nach dem ersten Fehler."
+      }
+    },
+    {
+      "id": "KTR-01",
+      "category": "handover",
+      "priority": "must",
+      "title": {
+        "en": "Client root ownership of cloud, domains, Git repos & API accounts (Anti-Hostage Rule)",
+        "hu": "Saját root tulajdonjog minden felhő-, domain-, Git- és API-fiókon (túszhelyzet ellen)",
+        "de": "Eigenes Root-Eigentum an Cloud, Domains, Git-Repos & API-Konten (Anti-Geiselnahme)"
+      },
+      "howToCheck": {
+        "en": "Verify from day one that AWS/Azure/GCP/Cloudflare, domain/DNS, GitHub/GitLab org, app stores, payment gateways and LLM API accounts are billed and root-owned by your company.",
+        "hu": "Ellenőrizd az első naptól: a te céged nevén és kártyáján fut-e az AWS/Azure/GCP/Cloudflare, a domain/DNS, a GitHub/GitLab szervezet, az app store, a fizetési és az LLM API-fiók?",
+        "de": "Prüfen Sie ab Tag eins: Laufen AWS/Azure/GCP/Cloudflare, Domain/DNS, GitHub/GitLab-Org, App-Stores, Zahlungs- und LLM-API-Konten auf Ihren Firmennamen?"
+      },
+      "expectedPass": {
+        "en": "Your company holds root ownership on every infrastructure and third-party account; the vendor operates strictly via revocable IAM roles.",
+        "hu": "Minden infrastruktúra- és szolgáltatói fiók root tulajdonosa a megrendelő; a szállító csak visszavonható, névre szóló hozzáférést (IAM) kap.",
+        "de": "Ihr Unternehmen ist Root-Eigentümer aller Infrastruktur- und Dienstkonten; der Dienstleister arbeitet nur über entziehbare IAM-Zugänge."
+      },
+      "redFlag": {
+        "en": "Agency provisions servers, domains or API keys under its own master account — giving them leverage to hold production hostage in a dispute.",
+        "hu": "Az ügynökség a saját mesterfiókjában hozza létre a szervert, a domaint vagy az OpenAI/Anthropic kulcsot — vita vagy váltás esetén túszul ejthető az éles rendszer.",
+        "de": "Die Agentur legt Server, Domains oder API-Schlüssel unter ihrem eigenen Hauptkonto an – bei Streit droht der Verlust der Kontrolle."
+      }
+    },
+    {
+      "id": "KTR-02",
+      "category": "handover",
+      "priority": "must",
+      "title": {
+        "en": "Contractual source code, prompts, evals & IaC handover (full Git history)",
+        "hu": "Szerződéses forráskód-, prompt-, eval- és infrastruktúra-átadás (teljes Git-előzménnyel)",
+        "de": "Vertragliche Übergabe von Quellcode, Prompts, Evals & IaC (volle Git-Historie)"
+      },
+      "howToCheck": {
+        "en": "Check contract and repository: are source code, prompts, eval datasets and deployment scripts (IaC/Docker) committed continuously into your own Git repository?",
+        "hu": "Ellenőrizd a szerződésben és a repóban: valóban átkerül-e a teljes forráskód, a promptok, a tesztkészlet (evals) és a telepítési (IaC/Docker) leírás saját Git-repóba?",
+        "de": "Prüfen Sie Vertrag und Repository: Werden Quellcode, Prompts, Testsets (Evals) und Deployment-Skripte (IaC/Docker) laufend in Ihr eigenes Git-Repository übertragen?"
+      },
+      "expectedPass": {
+        "en": "Source code handover is written into the contract (custom IP transfers upon full payment per Terms, reusable components excluded), with full commit history in your repo.",
+        "hu": "A forráskód átadása a szerződés része (az egyedi szellemi tulajdon a szerződés/ÁSZF szerint teljes fizetés után száll át, az újrahasznosítható komponensek kivételével); a fejlesztés folyamatosan a saját Git-repóba commitolva zajlik.",
+        "de": "Die Quellcode-Übergabe ist Vertragsbestandteil (kundenspezifische Rechte gehen nach vollständiger Zahlung gemäß AGB über, wiederverwendbare Komponenten ausgenommen), mit kompletter Commit-Historie im eigenen Repo."
+      },
+      "redFlag": {
+        "en": "Proprietary agency wrapper platform you cannot self-host, or a final .zip archive dropped without history, prompts or deploy scripts.",
+        "hu": "Zárt, bérelt ügynökségi platform, vagy projekt végén átküldött egyetlen .zip fájl commit-előzmény, promptok és infrastruktúra-kód nélkül.",
+        "de": "Geschlossene Agentur-Plattform ohne Eigenbetrieb oder ein einmaliges .zip-Archiv am Projektende ohne Historie und Deploy-Skripte."
+      }
+    },
+    {
+      "id": "KTR-03",
+      "category": "handover",
+      "priority": "must",
+      "title": {
+        "en": "'Blank Laptop' build & independent staging deploy test (Bus Factor > 1)",
+        "hu": "'Üres laptop' telepítési próba és független staging deploy (Bus Factor > 1)",
+        "de": "'Leerer-Laptop'-Build & unabhängiger Staging-Deploy-Test (Bus-Faktor > 1)"
+      },
+      "howToCheck": {
+        "en": "Have an internal or independent engineer take a clean machine and the written runbook to build locally and deploy to staging without calling the original developer.",
+        "hu": "Ültess le egy belső vagy független fejlesztőt egy üres gép elé a kapott dokumentációval: fel tudja-e indítani lokálisan és ki tudja-e tenni tesztkörnyezetbe az eredeti fejlesztő felhívása nélkül?",
+        "de": "Lassen Sie einen internen oder unabhängigen Entwickler das System anhand der Doku auf einem frischen Rechner starten und auf Staging deployen – ohne Rückfrage beim Urheber."
+      },
+      "expectedPass": {
+        "en": "Complete engineering runbook (architecture, DB schema, env vars, cron jobs, integrations) proven by an independent build and staging deployment.",
+        "hu": "Naprakész technikai runbook (architektúra, adatbázis-séma, környezeti változók, ütemezett feladatok, külső integrációk), amellyel külső fejlesztő is sikeresen buildel és telepít.",
+        "de": "Aktuelles Technik-Runbook (Architektur, DB-Schema, Umgebungsvariablen, Cronjobs, Schnittstellen), nachgewiesen durch unabhängigen Build und Deploy."
+      },
+      "redFlag": {
+        "en": "'The code is the documentation' — if one contractor leaves or burns out, nobody can build, patch or restart production.",
+        "hu": "'A kód maga a dokumentáció' — ha az eredeti fejlesztő elmegy vagy elérhetetlen, senki nem tudja újraindítani vagy javítani a rendszert.",
+        "de": "'Der Code ist die Dokumentation' – fällt der ursprüngliche Entwickler aus, kann niemand das System warten oder neu starten."
+      }
+    },
+    {
+      "id": "KTR-04",
+      "category": "handover",
+      "priority": "high",
+      "title": {
+        "en": "Recorded technical walkthroughs & incident playbooks (tribal knowledge transfer)",
+        "hu": "Rögzített technikai tudásátadás és hibaelhárítási forgatókönyvek",
+        "de": "Aufgezeichnete Technik-Übergabe & Störungs-Playbooks (Wissenstransfer)"
+      },
+      "howToCheck": {
+        "en": "Verify that recorded handover sessions cover architectural trade-offs ('why') and operational failure playbooks ('what if the ERP or payment gateway returns 500?').",
+        "hu": "Tartott-e a csapat strukturált, videóra vett technikai átadó alkalmat az architekturális döntésekről és a kritikus hibakezelésről ('mi történik, ha 500-as hibát ad a számlázó vagy az ERP?')?",
+        "de": "Prüfen Sie, ob aufgezeichnete Übergabesessions Architekturentscheidungen ('Warum') und Störungsabläufe ('Was tun bei 500-Fehler von ERP oder Zahlungsdienst?') abdecken."
+      },
+      "expectedPass": {
+        "en": "Recorded Q&A walkthroughs plus written incident playbooks for expired keys, stuck queues, webhook failures and API cost spikes.",
+        "hu": "Rögzített Q&A és architektúra-bejárás + írásos incidens-útmutató a leggyakoribb hibákra (lejárt API-kulcs, elakadt sor, sikertelen webhook, költségkiugrás).",
+        "de": "Aufgezeichnete Q&A-Sessions plus schriftliche Playbooks für abgelaufene Keys, blockierte Queues, Webhook-Ausfälle und Kostensprünge."
+      },
+      "redFlag": {
+        "en": "Critical operational workarounds and design decisions stay locked inside one consultant's head with no runbook.",
+        "hu": "A működési trükkök és miértek egyetlen alvállalkozó fejében maradnak, írásos hibaelhárítási útmutató nélkül.",
+        "de": "Betriebswissen und Sonderlösungen bleiben ausschließlich im Kopf eines einzelnen externen Entwicklers."
+      }
+    },
+    {
+      "id": "KTR-05",
+      "category": "handover",
+      "priority": "must",
+      "title": {
+        "en": "Secret inventory, credential rotation, admin revocation & milestone-linked sign-off",
+        "hu": "Titkos kulcsok leltára, jelszórotáció, régi hozzáférések visszavonása és végszámlához kötött átvétel",
+        "de": "Schlüssel-Inventar, Zugangsrotation, Rechteentzug & meilensteingebundene Abnahme"
+      },
+      "howToCheck": {
+        "en": "Request a full inventory of API keys, webhook secrets and admin accounts; confirm final milestone payment depends on passing handover and training sign-off.",
+        "hu": "Kérj teljes leltárt minden API-kulcsról, webhook-titokról és admin fiókról; ellenőrizd, hogy a végső mérföldkő kifizetése függ-e az átadás és oktatás teljesítésétől.",
+        "de": "Fordern Sie ein vollständiges Inventar aller API-Keys, Webhook-Secrets und Admin-Konten an; prüfen Sie, ob die Schlusszahlung an erfolgreiche Übergabe und Schulung gekoppelt ist."
+      },
+      "expectedPass": {
+        "en": "All credentials inventoried, unnecessary vendor admin access revoked, shared secrets rotated, and final payment tied explicitly to verified handover and training.",
+        "hu": "Minden kulcs és hozzáférés leltározva, a felesleges külső admin jogok visszavonva, a megosztott titkok lecserélve; a záró mérföldkő elfogadási feltétele a sikeres tudásátadás és oktatás.",
+        "de": "Alle Secrets inventarisiert, nicht mehr benötigte Dienstleister-Adminrechte entzogen, geteilte Schlüssel rotiert; Schlussrate erst nach bestätigter Übergabe und Schulung."
+      },
+      "redFlag": {
+        "en": "Former contractors retaining ghost admin access months later, unknown API keys billed silently, or final invoice paid before documentation is tested.",
+        "hu": "Hónapokkal később is élő ügynökségi root hozzáférések, ismeretlen helyről számlázó API-kulcsok, vagy kifizetett végszámla dokumentáció és oktatás nélkül.",
+        "de": "Monate nach Projektende noch aktive Agentur-Adminzugänge, unklare laufende API-Keys oder bezahlte Schlussrechnung ohne geprüfte Übergabe."
+      }
+    }
+  ]
+}

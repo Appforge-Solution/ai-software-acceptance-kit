@@ -1,0 +1,786 @@
+{
+  "locales": [
+    "en",
+    "hu",
+    "de"
+  ],
+  "labels": {
+    "en": {
+      "title": "AI, ERP & Custom Software Acceptance Checklist",
+      "subtitle": "26 real-world tests  ·  EU AI Act (2024/1689)  ·  training & knowledge transfer  ·  5 linked sheets",
+      "footer": "AI & Software Acceptance Kit  ·  MIT License",
+      "footerHint": "Blue-tinted cells are editable  ·  Rows marked N/A are excluded from every denominator",
+      "sheets": {
+        "summary": "Summary",
+        "checklist": "Checklist",
+        "scorecard": "Vendor Scorecard",
+        "handover": "Handover & Training",
+        "fde": "FDE Spec"
+      },
+      "kpis": {
+        "readiness": "Readiness",
+        "mustOpen": "Must-Pass gates",
+        "blockers": "Critical blockers",
+        "handover": "Handover & training"
+      },
+      "verdict": {
+        "noGo": "NO-GO  —  Critical blocker open; hold go-live and final milestone release",
+        "holdPrefix": "Hold  —  ",
+        "holdSuffix": " Must-Pass gate(s) not yet verified on the Checklist tab",
+        "go": "GO  —  All Must-Pass gates verified and readiness at or above 85%",
+        "review": "HOLD  —  All Must-Pass gates clear, but readiness is below 85%; resolve remaining High checks"
+      },
+      "sections": {
+        "areas": "Readiness by area",
+        "project": "Project details"
+      },
+      "areaCols": [
+        "Area",
+        "Total",
+        "Appl.",
+        "Pass",
+        "Fix",
+        "Block",
+        "Ready"
+      ],
+      "totalLabel": "Total",
+      "metaFields": [
+        "Project / system",
+        "Vendor / team",
+        "Audit stage",
+        "Business owner",
+        "Reviewer & date",
+        "Target go-live"
+      ],
+      "stageOptions": [
+        "Pre-Contract",
+        "Discovery / Pilot",
+        "Pre-Go-Live",
+        "Handover Sign-Off"
+      ],
+      "leadVendorLabel": "Leading proposal",
+      "trainedStaffLabel": "Staff trained",
+      "checklist": {
+        "title": "Detailed Verification Checklist — 26 Real-World Tests",
+        "subtitle": "Select a Status in column H, assign an Owner and Target Date, and record the evidence link in column K.",
+        "columns": [
+          "ID",
+          "Area",
+          "Priority",
+          "Verification item",
+          "How to verify",
+          "Expected proof",
+          "Warning sign",
+          "Status",
+          "Owner",
+          "Target date",
+          "Evidence / link"
+        ]
+      },
+      "scorecard": {
+        "title": "Neutral Vendor Comparison Scorecard",
+        "subtitle": "Edit supplier names in C5:E5 and score 1–5 using verified proof. Partial scoring adjusts automatically.",
+        "scale": "1 = Missing / high risk   ·   2 = Verbal claim only   ·   3 = Partially evidenced   ·   4 = Proven in writing / demo   ·   5 = Tested / contractual guarantee",
+        "columns": [
+          "Evaluation criterion",
+          "Weight",
+          "Vendor A",
+          "Vendor B",
+          "Vendor C",
+          "Evidence to request"
+        ],
+        "coverage": "Criteria scored",
+        "total": "Weighted score (0–100)",
+        "leader": "Highest-scoring proposal",
+        "rows": [
+          {
+            "criterion": "Written baseline KPI, business owner & shadow-spreadsheet mapping",
+            "weight": 10,
+            "evidence": "Pre-launch baseline and named non-IT owner?"
+          },
+          {
+            "criterion": "Named senior delivery team & paid discovery gate (anti-bait-and-switch)",
+            "weight": 10,
+            "evidence": "Named engineers in SOW with written swap approval?"
+          },
+          {
+            "criterion": "Master-data trial migration, API-only writes, backup restore & kill-switch",
+            "weight": 10,
+            "evidence": "Dry-run reconciliation and verified staging restore?"
+          },
+          {
+            "criterion": "Pre-retrieval RBAC, tenant isolation & per-user auth enforced in code",
+            "weight": 15,
+            "evidence": "Verified in live code rather than system prompts?"
+          },
+          {
+            "criterion": "Prompt-injection isolation, human approval gate & hard spend/loop caps",
+            "weight": 10,
+            "evidence": "Read/write separation and hard token ceilings?"
+          },
+          {
+            "criterion": "EU data custody, GDPR Art. 28 DPA & Zero Data Retention clarity",
+            "weight": 10,
+            "evidence": "Full data-flow map covering prompts & session state?"
+          },
+          {
+            "criterion": "EU AI Act readiness (inventory, Art. 50 disclosure, Art. 26 logs, Art. 4)",
+            "weight": 10,
+            "evidence": "Technical limits doc and >=6-month client logs?"
+          },
+          {
+            "criterion": "Role-based hands-on training, task SOPs/videos & post-launch hypercare",
+            "weight": 10,
+            "evidence": "Separate role workshops + 2–4 weeks hypercare?"
+          },
+          {
+            "criterion": "Client root account ownership, full Git handover & 'Blank Laptop' runbook",
+            "weight": 10,
+            "evidence": "Independent engineer can build and deploy to staging?"
+          },
+          {
+            "criterion": "Transparent net pricing (zero API markup) & milestone-linked sign-off",
+            "weight": 5,
+            "evidence": "Build, hosting and direct API billing cleanly split?"
+          }
+        ]
+      },
+      "handover": {
+        "title": "Handover Sign-Off & Role-Based Training Log",
+        "subtitle": "10-point root-account & knowledge-transfer register plus staff training attendance log (EU AI Act Art. 4 evidence).",
+        "kpis": [
+          "Assets transferred",
+          "Training completed",
+          "Staff trained"
+        ],
+        "sectionA": "A. Critical accounts, root ownership & knowledge transfer",
+        "sectionB": "B. Role-based training & AI literacy register (EU AI Act Art. 4)",
+        "columnsA": [
+          "Asset / deliverable",
+          "Client root account / URL",
+          "Verified by",
+          "Date",
+          "Proof method",
+          "Status",
+          "Notes"
+        ],
+        "columnsB": [
+          "Audience / role",
+          "Scope & materials (SOP / video)",
+          "Trainer",
+          "Date",
+          "Count",
+          "Status",
+          "Recording / attendance link"
+        ],
+        "assetStatuses": {
+          "done": "Transferred",
+          "pending": "Pending",
+          "na": "N/A"
+        },
+        "trainingStatuses": {
+          "done": "Completed",
+          "scheduled": "Scheduled",
+          "pending": "Pending",
+          "na": "N/A"
+        },
+        "assets": [
+          {
+            "asset": "Git repository & full commit history (code, prompts, evals)",
+            "location": "Client GitHub / GitLab org",
+            "proof": "Clone & history verified"
+          },
+          {
+            "asset": "Cloud / hosting root account & direct billing",
+            "location": "AWS / Azure / GCP / Cloudflare",
+            "proof": "Root sign-in tested"
+          },
+          {
+            "asset": "Domain registrar, DNS & SSL control",
+            "location": "Client registrar account",
+            "proof": "WHOIS / DNS verified"
+          },
+          {
+            "asset": "Production DB backup & verified staging restore",
+            "location": "Backup vault / DB cluster",
+            "proof": "Restore drill completed"
+          },
+          {
+            "asset": "LLM, email, payment & third-party API accounts",
+            "location": "Client billing accounts",
+            "proof": "Direct card / invoice"
+          },
+          {
+            "asset": "Secret inventory & shared credential rotation",
+            "location": "Password / Secret Manager",
+            "proof": "Shared keys rotated"
+          },
+          {
+            "asset": "CI/CD pipeline & 'Blank Laptop' staging deploy",
+            "location": "CI workflow + staging URL",
+            "proof": "Independent engineer test"
+          },
+          {
+            "asset": "Architecture, DB schema & incident runbooks",
+            "location": "Internal wiki / docs/ repo",
+            "proof": "Failure playbooks included"
+          },
+          {
+            "asset": "EU AI Act instructions, limits & 6-month audit logs",
+            "location": "Compliance folder / log store",
+            "proof": "Log lookup verified"
+          },
+          {
+            "asset": "Temporary vendor admin access revoked",
+            "location": "IAM / VPN / admin audit",
+            "proof": "Zero stray external admins"
+          }
+        ],
+        "trainings": [
+          {
+            "audience": "Core operational end users (sales, warehouse, support)",
+            "scope": "Live staging workflows + short task SOP videos"
+          },
+          {
+            "audience": "Finance, invoicing & management reporting",
+            "scope": "Period close, credit notes, ERP/billing exceptions"
+          },
+          {
+            "audience": "Department leads & approvers (human-in-the-loop)",
+            "scope": "Approval queues, spend thresholds, audit log review"
+          },
+          {
+            "audience": "Internal IT & system administrators",
+            "scope": "Blank-laptop build, deploy, restore drill, kill-switch"
+          },
+          {
+            "audience": "Internal key users / department champions",
+            "scope": "First-line support, escalation triage, hypercare"
+          },
+          {
+            "audience": "All staff operating AI tools (EU AI Act Art. 4)",
+            "scope": "Internal AI policy, restricted data, hallucination checks"
+          }
+        ]
+      }
+    },
+    "hu": {
+      "title": "AI-, ERP- és szoftverprojekt átvételi ellenőrzőlista",
+      "subtitle": "26 valós teszt  ·  EU AI Act (2024/1689)  ·  oktatás és tudásátadás  ·  5 összekapcsolt munkalap",
+      "footer": "AI és szoftver átvételi készlet  ·  MIT licenc",
+      "footerHint": "A kékes cellák szerkeszthetők  ·  A „Nem releváns” sorok minden nevezőből kimaradnak",
+      "sheets": {
+        "summary": "Összefoglaló",
+        "checklist": "Ellenőrzőlista",
+        "scorecard": "Beszállító-összehasonlító",
+        "handover": "Átadás és oktatás",
+        "fde": "FDE specifikáció"
+      },
+      "kpis": {
+        "readiness": "Készültség",
+        "mustOpen": "Kötelező kapuk",
+        "blockers": "Kritikus blokkolók",
+        "handover": "Átadás és oktatás"
+      },
+      "verdict": {
+        "noGo": "NO-GO  —  Kritikus blokkoló nyitva; ne élesíts és ne fogadd el a végső mérföldkövet",
+        "holdPrefix": "Várakozás  —  ",
+        "holdSuffix": " kötelező kapu még nincs igazolva az Ellenőrzőlista fülön",
+        "go": "GO  —  Minden kötelező kapu igazolva, készültség legalább 85%",
+        "review": "HOLD  —  Minden kötelező pont teljesült, de a készültség 85% alatti; zárd a fontos pontokat"
+      },
+      "sections": {
+        "areas": "Területek állapota",
+        "project": "Projektadatok"
+      },
+      "areaCols": [
+        "Terület",
+        "Össz.",
+        "Relev.",
+        "Kész",
+        "Javít.",
+        "Blokk.",
+        "Állapot"
+      ],
+      "totalLabel": "Összesen",
+      "metaFields": [
+        "Projekt / rendszer",
+        "Beszállító / csapat",
+        "Audit fázisa",
+        "Üzleti tulajdonos",
+        "Ellenőrző & dátum",
+        "Tervezett élesítés"
+      ],
+      "stageOptions": [
+        "Szerződés előtt",
+        "Pilot / felmérés",
+        "Élesítés előtt",
+        "Átadás-átvétel"
+      ],
+      "leadVendorLabel": "Élen álló ajánlattevő",
+      "trainedStaffLabel": "Oktatott munkatársak",
+      "checklist": {
+        "title": "Részletes ellenőrzőlista — 26 gyakorlati teszt",
+        "subtitle": "Válassz állapotot a H oszlopban, adj meg felelőst és határidőt, majd rögzítsd a bizonyíték hivatkozását a K oszlopban.",
+        "columns": [
+          "ID",
+          "Terület",
+          "Prioritás",
+          "Ellenőrzési pont",
+          "Hogyan teszteld",
+          "Elvárt bizonyíték",
+          "Piros zászló",
+          "Állapot",
+          "Felelős",
+          "Határidő",
+          "Bizonyíték / link"
+        ]
+      },
+      "scorecard": {
+        "title": "Semleges beszállító-összehasonlító",
+        "subtitle": "Írd át az ajánlattevők nevét a C5:E5 mezőkben, és pontozz 1–5 skálán bizonyíték alapján. A részleges értékelés automatikusan arányosít.",
+        "scale": "1 = Hiányzik / magas kockázat   ·   2 = Szóbeli ígéret   ·   3 = Részben igazolt   ·   4 = Írásban / demóban igazolt   ·   5 = Tesztelt / szerződéses garancia",
+        "columns": [
+          "Értékelési szempont",
+          "Súly",
+          "Ajánlattevő A",
+          "Ajánlattevő B",
+          "Ajánlattevő C",
+          "Annak bizonyítéka, amire kérdezz rá"
+        ],
+        "coverage": "Értékelt szempontok",
+        "total": "Súlyozott pontszám (0–100)",
+        "leader": "Legmagasabb pontszámú ajánlat",
+        "rows": [
+          {
+            "criterion": "Kiinduló KPI, üzleti tulajdonos és rejtett Excel-logikák feltárása",
+            "weight": 10,
+            "evidence": "Van bázismérés és operatív tulajdonos az IT-n kívül?"
+          },
+          {
+            "criterion": "Név szerinti senior megvalósító csapat és felmérési/pilot kapu",
+            "weight": 10,
+            "evidence": "Szerződésben rögzítve a csapat (bait-and-switch ellen)?"
+          },
+          {
+            "criterion": "Törzsadat-migráció, csak API-írás, backup restore és kézi kill-switch",
+            "weight": 10,
+            "evidence": "Vállalnak próbamigrációt és bizonyított visszaállítást?"
+          },
+          {
+            "criterion": "Keresés előtti jogosultságszűrés (RBAC), tenant-izoláció és egyedi OAuth",
+            "weight": 15,
+            "evidence": "Kódban szűrik a jogokat, nem prompttal vagy közös admin kulccsal?"
+          },
+          {
+            "criterion": "Prompt-injection izoláció, emberi jóváhagyás és költség-/lépéskorlát",
+            "weight": 10,
+            "evidence": "Elválasztott olvasás/írás, kemény napi/havi tokenplafon?"
+          },
+          {
+            "criterion": "EU adatkezelés, GDPR 28. cikk (DPA) és Zero Data Retention átláthatóság",
+            "weight": 10,
+            "evidence": "Teljes adatfolyam-térkép a promptokról és session-tárolásról?"
+          },
+          {
+            "criterion": "EU AI Act felkészültség (leltár, 50. cikk jelölés, 26. cikk napló, 4. cikk)",
+            "weight": 10,
+            "evidence": "Adnak használati korlát-leírást és >=6 hónapos auditnaplót?"
+          },
+          {
+            "criterion": "Szerepkör-alapú gyakorlati oktatás, SOP/videók és indulás utáni hypercare",
+            "weight": 10,
+            "evidence": "Külön osztályonkénti oktatás + 2–4 hetes támogatás?"
+          },
+          {
+            "criterion": "Saját root fiók-tulajdon, Git forráskód-átadás és 'üres laptop' runbook",
+            "weight": 10,
+            "evidence": "Független fejlesztő is tudja buildelni és telepíteni?"
+          },
+          {
+            "criterion": "Átlátható nettó árazás (API-felár nélkül) és átadáshoz kötött végszámla",
+            "weight": 5,
+            "evidence": "Külön szerepel a fejlesztés, hosting és API-használat?"
+          }
+        ]
+      },
+      "handover": {
+        "title": "Átadás-átvételi jegyzőkönyv és oktatási napló",
+        "subtitle": "10 kritikus hozzáférés/eszköz átvételi igazolása és szerepkör-alapú oktatási nyilvántartás (EU AI Act 4. cikk bizonyíték).",
+        "kpis": [
+          "Átadott eszközök",
+          "Lezajlott oktatások",
+          "Oktatott munkatársak"
+        ],
+        "sectionA": "A. Kritikus fiókok, tulajdonjog és tudásátadás",
+        "sectionB": "B. Szerepkör-alapú oktatási és AI-jártassági napló (EU AI Act 4. cikk)",
+        "columnsA": [
+          "Átadandó eszköz / hozzáférés",
+          "Megrendelői root fiók / URL",
+          "Ellenőrizte",
+          "Dátum",
+          "Igazolás módja",
+          "Állapot",
+          "Megjegyzés"
+        ],
+        "columnsB": [
+          "Célcsoport / szerepkör",
+          "Tematika és tananyag (SOP / videó)",
+          "Oktató",
+          "Dátum",
+          "Fő",
+          "Állapot",
+          "Felvétel / jelenléti link"
+        ],
+        "assetStatuses": {
+          "done": "Átadva",
+          "pending": "Függőben",
+          "na": "Nem releváns"
+        },
+        "trainingStatuses": {
+          "done": "Lezajlott",
+          "scheduled": "Ütemezve",
+          "pending": "Függőben",
+          "na": "Nem releváns"
+        },
+        "assets": [
+          {
+            "asset": "Git-repó és teljes commit-előzmény (kód, promptok, evalok)",
+            "location": "Saját GitHub / GitLab szervezet",
+            "proof": "Git clone + előzmény"
+          },
+          {
+            "asset": "Felhő / hosting root fiók és közvetlen számlázás",
+            "location": "AWS / Azure / GCP / Cloudflare",
+            "proof": "Root belépés tesztelve"
+          },
+          {
+            "asset": "Domain-regisztrátor, DNS és SSL tanúsítványok",
+            "location": "Céges regisztrátor fiók",
+            "proof": "Tulajdonos ellenőrizve"
+          },
+          {
+            "asset": "Éles adatbázis-mentés és tesztelt visszaállítás",
+            "location": "Backup tárhely / DB cluster",
+            "proof": "Staging restore futtatva"
+          },
+          {
+            "asset": "LLM, e-mail, fizetési és harmadik feles API-fiókok",
+            "location": "Saját API- és számlázási fiókok",
+            "proof": "Közvetlen számlázás"
+          },
+          {
+            "asset": "Titkos kulcsok leltára és megosztott jelszavak cseréje",
+            "location": "Jelszókezelő / Secret Manager",
+            "proof": "Megosztott kulcsok rotálva"
+          },
+          {
+            "asset": "CI/CD pipeline és 'üres laptop' staging telepítés",
+            "location": "CI workflow + staging URL",
+            "proof": "Külső mérnök telepítette"
+          },
+          {
+            "asset": "Architektúra-, adatbázis- és hibaelhárítási runbook",
+            "location": "Belső wiki / docs/ mappa",
+            "proof": "Incidens-playbooks benne"
+          },
+          {
+            "asset": "EU AI Act technikai leírás, korlátok és 6 hónapos napló",
+            "location": "Megfelelési mappa / auditlog",
+            "proof": "Visszakeresés kipróbálva"
+          },
+          {
+            "asset": "Beszállítói ideiglenes admin hozzáférések visszavonása",
+            "location": "IAM / VPN / admin lista",
+            "proof": "0 felesleges külső jog"
+          }
+        ],
+        "trainings": [
+          {
+            "audience": "Operatív végfelhasználók (értékesítés, raktár, ügyfélszolgálat)",
+            "scope": "Napi folyamatok tesztkörnyezetben + rövid SOP videók"
+          },
+          {
+            "audience": "Pénzügy, számlázás és riportolás",
+            "scope": "Zárások, sztornók, számlázási/ERP kivételek kezelése"
+          },
+          {
+            "audience": "Osztályvezetők és jóváhagyók (human-in-the-loop)",
+            "scope": "Jóváhagyási kapuk, értékhatárok, auditnapló ellenőrzése"
+          },
+          {
+            "audience": "Belső IT és rendszeradminok",
+            "scope": "Üres laptop build, deploy, backup restore, kézi kill-switch"
+          },
+          {
+            "audience": "Belső kulcsfelhasználók (key-user / champion)",
+            "scope": "Első szintű belső támogatás, hibajegy-kezelés, hypercare"
+          },
+          {
+            "audience": "Minden érintett munkatárs (EU AI Act 4. cikk)",
+            "scope": "Belső AI-szabályzat, tilos adatok, hallucináció felismerése"
+          }
+        ]
+      }
+    },
+    "de": {
+      "title": "Abnahmeprüfliste für KI-, ERP- und Softwareprojekte",
+      "subtitle": "26 Praxistests  ·  EU AI Act (2024/1689)  ·  Schulung & Wissenstransfer  ·  5 verknüpfte Blätter",
+      "footer": "KI- & Software-Abnahme-Kit  ·  MIT-Lizenz",
+      "footerHint": "Blau hinterlegte Zellen sind editierbar  ·  Mit N/A markierte Zeilen fallen aus jedem Nenner heraus",
+      "sheets": {
+        "summary": "Übersicht",
+        "checklist": "Prüfliste",
+        "scorecard": "Anbieter-Vergleich",
+        "handover": "Übergabe & Schulung",
+        "fde": "FDE-Spezifikation"
+      },
+      "kpis": {
+        "readiness": "Bereitschaft",
+        "mustOpen": "Pflicht-Gates",
+        "blockers": "Kritische Blocker",
+        "handover": "Übergabe & Schulung"
+      },
+      "verdict": {
+        "noGo": "NO-GO  —  Kritischer Blocker offen; kein Go-Live und keine Schlussfreigabe",
+        "holdPrefix": "Warten  —  ",
+        "holdSuffix": " Pflicht-Gate(s) im Blatt Prüfliste noch nicht bestätigt",
+        "go": "GO  —  Alle Pflicht-Gates bestätigt und Bereitschaft mind. 85 %",
+        "review": "HOLD  —  Alle Pflichtpunkte erfüllt, aber Reifegrad unter 85 %; verbleibende Punkte schließen"
+      },
+      "sections": {
+        "areas": "Status nach Bereich",
+        "project": "Projektdaten"
+      },
+      "areaCols": [
+        "Bereich",
+        "Ges.",
+        "Relev.",
+        "OK",
+        "Fix",
+        "Blokk.",
+        "Quote"
+      ],
+      "totalLabel": "Gesamt",
+      "metaFields": [
+        "Projekt / System",
+        "Anbieter / Team",
+        "Prüfphase",
+        "Fachverantwortlich",
+        "Prüfer & Datum",
+        "Geplanter Go-Live"
+      ],
+      "stageOptions": [
+        "Vor Vertrag",
+        "Audit / Pilot",
+        "Vor Go-Live",
+        "Abnahme & Übergabe"
+      ],
+      "leadVendorLabel": "Führendes Angebot",
+      "trainedStaffLabel": "Geschulte Personen",
+      "checklist": {
+        "title": "Detail-Prüfliste — 26 Praxistests",
+        "subtitle": "Status in Spalte H wählen, Verantwortlichen und Zieldatum eintragen und Nachweislink in Spalte K dokumentieren.",
+        "columns": [
+          "ID",
+          "Bereich",
+          "Priorität",
+          "Prüfpunkt",
+          "So prüfen Sie es",
+          "Erwarteter Nachweis",
+          "Warnsignal",
+          "Status",
+          "Verantwortlich",
+          "Termin",
+          "Nachweis / Link"
+        ]
+      },
+      "scorecard": {
+        "title": "Neutraler Anbieter-Vergleich",
+        "subtitle": "Anbieternamen in C5:E5 anpassen und 1–5 Punkte auf Basis realer Nachweise vergeben. Teilbewertungen normieren automatisch.",
+        "scale": "1 = Fehlt / hohes Risiko   ·   2 = Nur mündliche Zusage   ·   3 = Teilweise belegt   ·   4 = Schriftlich / Demo belegt   ·   5 = Getestet / vertraglich gesichert",
+        "columns": [
+          "Vergabekriterium",
+          "Gewicht",
+          "Anbieter A",
+          "Anbieter B",
+          "Anbieter C",
+          "Anzufordernder Nachweis"
+        ],
+        "coverage": "Bewertete Kriterien",
+        "total": "Gewichtete Punktzahl (0–100)",
+        "leader": "Bestbewertetes Angebot",
+        "rows": [
+          {
+            "criterion": "Schriftliche Baseline, Fachverantwortlicher & Erfassung verdeckter Excel-Listen",
+            "weight": 10,
+            "evidence": "Messbare Ausgangsbasis & Fachleitung benannt?"
+          },
+          {
+            "criterion": "Benanntes Senior-Team & Vorab-Audit/Pilot (gegen Bait-and-Switch)",
+            "weight": 10,
+            "evidence": "Schlüsselrollen vertraglich fixiert?"
+          },
+          {
+            "criterion": "Probemigration, nur API-Schreibpfade, Backup-Restore & Kill-Switch",
+            "weight": 10,
+            "evidence": "Abstimmbericht & echter Restore-Nachweis?"
+          },
+          {
+            "criterion": "Rechteprüfung vor Abruf (RBAC), Mandantentrennung & Nutzer-OAuth im Code",
+            "weight": 15,
+            "evidence": "Im Code geprüft statt nur im System-Prompt?"
+          },
+          {
+            "criterion": "Prompt-Injection-Schutz, Freigabegates & harte Kosten-/Schleifenlimits",
+            "weight": 10,
+            "evidence": "Lese-/Schreibtrennung & feste Token-Obergrenzen?"
+          },
+          {
+            "criterion": "EU-Datenhoheit, Art. 28 DSGVO (AVV) & Zero-Data-Retention-Klarheit",
+            "weight": 10,
+            "evidence": "Vollständiger Datenfluss inkl. Session-Speicherung?"
+          },
+          {
+            "criterion": "EU-AI-Act-Reife (Inventar, Art. 50 Hinweis, Art. 26 Logs, Art. 4 Richtlinie)",
+            "weight": 10,
+            "evidence": "Einsatzgrenzen-Doku & >=6 Monate Audit-Logs?"
+          },
+          {
+            "criterion": "Rollenbasierte Praxisschulung, SOPs/Videos & Hypercare nach Go-Live",
+            "weight": 10,
+            "evidence": "Getrennte Fach-Workshops + 2–4 Wochen Hypercare?"
+          },
+          {
+            "criterion": "Eigenes Root-Eigentum, volle Git-Übergabe & 'Leerer-Laptop'-Runbook",
+            "weight": 10,
+            "evidence": "Unabhängiger Entwickler kann bauen & deployen?"
+          },
+          {
+            "criterion": "Transparente Nettopreise (ohne API-Aufschlag) & meilensteingebundene Abnahme",
+            "weight": 5,
+            "evidence": "Entwicklung, Hosting & direkte API-Kosten getrennt?"
+          }
+        ]
+      },
+      "handover": {
+        "title": "Übergabeprotokoll & Schulungsnachweis",
+        "subtitle": "10-Punkte-Übergabeliste für Root-Konten & Wissenstransfer sowie Schulungsprotokoll (Nachweis zu EU AI Act Art. 4).",
+        "kpis": [
+          "Assets übergeben",
+          "Schulungen erledigt",
+          "Geschulte Personen"
+        ],
+        "sectionA": "A. Kritische Konten, Root-Eigentum & Wissenstransfer",
+        "sectionB": "B. Rollenbasierter Schulungs- & KI-Kompetenznachweis (EU AI Act Art. 4)",
+        "columnsA": [
+          "Asset / Übergabe-Nachweis",
+          "Kunden-Root-Konto / URL",
+          "Geprüft von",
+          "Datum",
+          "Nachweisart",
+          "Status",
+          "Notiz"
+        ],
+        "columnsB": [
+          "Zielgruppe / Rolle",
+          "Inhalt & Material (SOP / Video)",
+          "Trainer",
+          "Datum",
+          "Anz.",
+          "Status",
+          "Aufzeichnung / Teilnehmerliste"
+        ],
+        "assetStatuses": {
+          "done": "Übergeben",
+          "pending": "Offen",
+          "na": "N/A"
+        },
+        "trainingStatuses": {
+          "done": "Durchgeführt",
+          "scheduled": "Geplant",
+          "pending": "Offen",
+          "na": "N/A"
+        },
+        "assets": [
+          {
+            "asset": "Git-Repository & volle Commit-Historie (Code, Prompts, Evals)",
+            "location": "Kunden-GitHub / GitLab-Org",
+            "proof": "Clone & Historie geprüft"
+          },
+          {
+            "asset": "Cloud- / Hosting-Root-Konto & direkte Abrechnung",
+            "location": "AWS / Azure / GCP / Cloudflare",
+            "proof": "Root-Login getestet"
+          },
+          {
+            "asset": "Domain-Registrar, DNS & SSL-Verwaltung",
+            "location": "Firmen-Registrar-Konto",
+            "proof": "Inhaber geprüft"
+          },
+          {
+            "asset": "Produktiv-DB-Backup & getesteter Staging-Restore",
+            "location": "Backup-Speicher / DB-Cluster",
+            "proof": "Restore-Test protokolliert"
+          },
+          {
+            "asset": "LLM-, E-Mail-, Zahlungs- & Dritt-API-Konten",
+            "location": "Eigene Abrechnungskonten",
+            "proof": "Direkte Firmenabrechnung"
+          },
+          {
+            "asset": "Secret-Inventar & Rotation geteilter Zugangsdaten",
+            "location": "Passwort- / Secret-Manager",
+            "proof": "Geteilte Keys rotiert"
+          },
+          {
+            "asset": "CI/CD-Pipeline & 'Leerer-Laptop'-Staging-Deploy",
+            "location": "CI-Workflow + Staging-URL",
+            "proof": "Unabhängiger Entwicklertest"
+          },
+          {
+            "asset": "Architektur-, DB-Schema- & Störungs-Runbook",
+            "location": "Internes Wiki / docs/-Ordner",
+            "proof": "Störungs-Playbooks enthalten"
+          },
+          {
+            "asset": "EU-AI-Act-Anleitung, Grenzen & 6-Monats-Audit-Logs",
+            "location": "Compliance-Ordner / Log-Store",
+            "proof": "Log-Abfrage getestet"
+          },
+          {
+            "asset": "Temporäre Agentur-Adminrechte entzogen",
+            "location": "IAM- / VPN- / Admin-Prüfung",
+            "proof": "0 fremde Admin-Konten"
+          }
+        ],
+        "trainings": [
+          {
+            "audience": "Operative Anwender (Vertrieb, Lager, Kundenservice)",
+            "scope": "Praxisfälle im Testsystem + kurze SOP-Videos"
+          },
+          {
+            "audience": "Buchhaltung, Faktura & Reporting",
+            "scope": "Abschlüsse, Gutschriften, ERP-/Buchungs-Ausnahmen"
+          },
+          {
+            "audience": "Abteilungsleitungen & Freigeber (Human-in-the-Loop)",
+            "scope": "Freigabegates, Wertgrenzen, Audit-Log-Prüfung"
+          },
+          {
+            "audience": "Interne IT & Systemadministratoren",
+            "scope": "Leerer-Laptop-Build, Deploy, Restore, Kill-Switch"
+          },
+          {
+            "audience": "Interne Key-User / Multiplikatoren",
+            "scope": "Erstsupport, Ticket-Triage, Hypercare-Übergabe"
+          },
+          {
+            "audience": "Alle Mitarbeitenden mit KI-Nutzung (EU AI Act Art. 4)",
+            "scope": "KI-Richtlinie, gesperrte Daten, Halluzinationsprüfung"
+          }
+        ]
+      }
+    }
+  }
+}

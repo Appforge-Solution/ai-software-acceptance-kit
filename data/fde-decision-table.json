@@ -1,0 +1,566 @@
+{
+  "$schema": "../schemas/fde-decision-table.schema.json",
+  "id": "fde-onsite-specification-kit",
+  "version": "1.0.0",
+  "locales": [
+    "en",
+    "hu",
+    "de"
+  ],
+  "title": {
+    "en": "Forward Deployed Engineer (FDE) on-site specification kit",
+    "hu": "Helyszíni (Forward Deployed Engineer) specifikációs készlet",
+    "de": "Forward Deployed Engineer (FDE): Vor-Ort-Spezifikationskit"
+  },
+  "purpose": {
+    "en": "Turn what an engineer observes on site into testable business rules before anything reaches production. Each rule names the trigger, a real sample case, the expected system behaviour, whether the action is allowed or guarded, who signs it off, and the acceptance test that proves it.",
+    "hu": "A helyszínen megfigyelt működést tesztelhető üzleti szabályokká alakítja, mielőtt bármi élesbe kerülne. Minden szabály rögzíti a kiváltó eseményt, egy valós mintaesetet, az elvárt rendszerműködést, hogy a művelet engedélyezett vagy védett, ki hagyja jóvá, és melyik átvételi próba igazolja.",
+    "de": "Überführt das vor Ort Beobachtete in testbare Geschäftsregeln, bevor etwas in Produktion geht. Jede Regel benennt Auslöser, realen Beispielfall, erwartetes Systemverhalten, ob die Aktion erlaubt oder abgesichert ist, wer freigibt und welcher Abnahmetest es belegt."
+  },
+  "controlTypes": {
+    "allowed": {
+      "en": "Allowed",
+      "hu": "Engedélyezett",
+      "de": "Erlaubt"
+    },
+    "guarded": {
+      "en": "Guarded",
+      "hu": "Védett",
+      "de": "Abgesichert"
+    }
+  },
+  "columns": {
+    "id": {
+      "en": "ID",
+      "hu": "ID",
+      "de": "ID"
+    },
+    "trigger": {
+      "en": "Trigger / event",
+      "hu": "Esemény / helyzet",
+      "de": "Ereignis / Fall"
+    },
+    "inputSample": {
+      "en": "Incoming sample case",
+      "hu": "Bejövő eset (minta)",
+      "de": "Eingehender Beispielfall"
+    },
+    "expectedState": {
+      "en": "Expected system behaviour",
+      "hu": "Elvárt rendszerműködés",
+      "de": "Erwartetes Systemverhalten"
+    },
+    "controlType": {
+      "en": "Control",
+      "hu": "Kontroll",
+      "de": "Kontrolle"
+    },
+    "owner": {
+      "en": "Sign-off owner",
+      "hu": "Ki hagyja jóvá",
+      "de": "Freigabe durch"
+    },
+    "verificationCheck": {
+      "en": "Acceptance test",
+      "hu": "Átvételi próba",
+      "de": "Abnahmetest"
+    },
+    "status": {
+      "en": "Status",
+      "hu": "Állapot",
+      "de": "Status"
+    },
+    "evidence": {
+      "en": "Evidence / link",
+      "hu": "Bizonyíték / link",
+      "de": "Nachweis / Link"
+    }
+  },
+  "sampleNote": {
+    "en": "Fictional example rules covering order changes, dispatch, duplicate requests and AI data access. Replace them with your own records and approval thresholds.",
+    "hu": "Kitalált mintaszabályok rendelésmódosításra, fuvarszervezésre, ismételt kérésekre és AI-adathozzáférésre. Cseréld le őket a saját bizonylataidra és jóváhagyási határaidra.",
+    "de": "Fiktive Beispielregeln zu Mengenänderung, Disposition, doppelten Anfragen und KI-Datenzugriff. Ersetzen Sie sie durch Ihre eigenen Belege und Freigabegrenzen."
+  },
+  "sampleRules": [
+    {
+      "id": "FDE-R1",
+      "controlType": "allowed",
+      "name": {
+        "en": "Order quantity change",
+        "hu": "Mennyiség módosítása",
+        "de": "Mengenänderung"
+      },
+      "trigger": {
+        "en": "A branch increases its order quantity before daily cutoff",
+        "hu": "Egy bolt zárás előtt megemeli a rendelés mennyiségét",
+        "de": "Eine Filiale erhöht die Bestellmenge vor Annahmeschluss"
+      },
+      "inputSample": {
+        "en": "Branch 14 updates its order from 80 units to 110 units before cutoff.",
+        "hu": "A 14-es partner 80 db helyett 110 db-ot kér a napi határidő előtt.",
+        "de": "Filiale 14 ändert die Bestellung vor Annahmeschluss von 80 auf 110 Stück."
+      },
+      "expectedState": {
+        "en": "The system recalculates the production or picking requirement and keeps the original order line in the audit history.",
+        "hu": "A rendszer újraszámolja a gyártási vagy kiszedési igényt, az eredeti rendeléssort pedig előzményként megőrzi.",
+        "de": "Das System berechnet den Produktions- oder Kommissionierbedarf neu und speichert die ursprüngliche Position im Verlauf."
+      },
+      "controlLabel": {
+        "en": "Recalculates + logs history",
+        "hu": "Újraszámolás + előzmény",
+        "de": "Neuberechnung + Verlauf"
+      },
+      "owner": {
+        "en": "Production or warehouse lead",
+        "hu": "Termelés- vagy raktárvezető",
+        "de": "Produktions- oder Lagerleitung"
+      },
+      "verificationCheck": {
+        "en": "Modify the line in staging and verify that the production sheet increases by exactly 30 units.",
+        "hu": "Módosítjuk a sort a tesztkörnyezetben, és ellenőrizzük, hogy a gyártási terv pontosan 30 db-bal nő-e.",
+        "de": "Position in der Testumgebung ändern und prüfen, ob der Tagesbedarf exakt um 30 Stück steigt."
+      }
+    },
+    {
+      "id": "FDE-R2",
+      "controlType": "allowed",
+      "name": {
+        "en": "Delivery vehicle swap",
+        "hu": "Fuvar áthelyezése",
+        "de": "Tourenwechsel"
+      },
+      "trigger": {
+        "en": "Dispatch moves an existing delivery onto a different van",
+        "hu": "A diszpécser másik autóra teszi át ugyanazt a szállítmányt",
+        "de": "Die Disposition legt eine Lieferung auf ein anderes Fahrzeug"
+      },
+      "inputSample": {
+        "en": "Branch 14 is reassigned from Route 2 to Route 4 before loading.",
+        "hu": "A 14-es partner kiszállítása a 2-es járatról átkerül a 4-es járatra.",
+        "de": "Filiale 14 wird vor dem Verladen von Tour 2 auf Tour 4 umgeplant."
+      },
+      "expectedState": {
+        "en": "Dispatch manifests and loading order update while production quantities stay unchanged.",
+        "hu": "Csak a túralista és a rakodási sorrend változik; a gyártandó mennyiség változatlan marad.",
+        "de": "Nur Tourenliste und Ladereihenfolge ändern sich; die Produktionsmenge bleibt unverändert."
+      },
+      "controlLabel": {
+        "en": "Updates dispatch only",
+        "hu": "Csak fuvarlista frissül",
+        "de": "Nur Tourenplan ändert sich"
+      },
+      "owner": {
+        "en": "Dispatch coordinator",
+        "hu": "Diszpécser",
+        "de": "Disposition"
+      },
+      "verificationCheck": {
+        "en": "Move the shipment in staging and confirm total production quantities remain identical.",
+        "hu": "Áthelyezzük a szállítást, majd ellenőrizzük, hogy a gyártási összegző sor nem változott.",
+        "de": "Lieferung umplanen und bestätigen, dass die Produktionssumme identisch bleibt."
+      }
+    },
+    {
+      "id": "FDE-R3",
+      "controlType": "guarded",
+      "name": {
+        "en": "Duplicate network request",
+        "hu": "Ismételt kérés",
+        "de": "Doppelte Anfrage"
+      },
+      "trigger": {
+        "en": "The same reservation request arrives twice after a brief connection drop",
+        "hu": "Hálózati megszakadás után kétszer érkezik meg ugyanaz a rögzítés",
+        "de": "Nach einem kurzen Netzabbruch trifft dieselbe Buchung zweimal ein"
+      },
+      "inputSample": {
+        "en": "A handheld scanner or webshop submits reservation F-42 twice.",
+        "hu": "A kézi terminál vagy webshop kétszer küldi el az F-42 foglalást.",
+        "de": "Scanner oder Onlineshop senden die Reservierung F-42 zweimal hintereinander."
+      },
+      "expectedState": {
+        "en": "An idempotency key detects the duplicate request so stock is reserved only once.",
+        "hu": "Az idempotencia-kulcs felismeri az azonos kérést, így a készlet csak egyszer csökken.",
+        "de": "Ein Idempotenz-Schlüssel erkennt die Wiederholung; der Bestand wird nur einmal reserviert."
+      },
+      "controlLabel": {
+        "en": "Duplicate write blocked",
+        "hu": "Duplikáció blokkolva",
+        "de": "Doppelbuchung verhindert"
+      },
+      "owner": {
+        "en": "IT lead / engineer",
+        "hu": "Rendszergazda / fejlesztő",
+        "de": "IT-Leitung / Entwickler"
+      },
+      "verificationCheck": {
+        "en": "Replay the exact payload twice and confirm a single reservation record exists.",
+        "hu": "Ugyanazt a kérést kétszer futtatjuk le egymás után, és ellenőrizzük, hogy egyetlen rekord jött létre.",
+        "de": "Identische Anfrage zweimal absenden und prüfen, dass genau ein Datensatz existiert."
+      }
+    },
+    {
+      "id": "FDE-R4",
+      "controlType": "guarded",
+      "name": {
+        "en": "AI supplier margin query",
+        "hu": "AI és beszerzési árrés",
+        "de": "KI & Einkaufsmarge"
+      },
+      "trigger": {
+        "en": "A restricted sales account asks the AI assistant for supplier margins",
+        "hu": "Korlátozott értékesítői fiók rákérdez a beszerzési árrésre az AI-nál",
+        "de": "Ein eingeschränktes Vertriebskonto fragt die KI nach Einkaufsmargen"
+      },
+      "inputSample": {
+        "en": "Sales rep prompt: show our purchase margin on the latest customer quote.",
+        "hu": "Értékesítő kérdése: mennyi a beszerzési árrés a legutóbbi ajánlat tételein?",
+        "de": "Anfrage im Vertrieb: Wie hoch ist unsere Einkaufsmarge im letzten Angebot?"
+      },
+      "expectedState": {
+        "en": "Pre-retrieval access filtering removes margin fields before data enters the model context, and the query is logged.",
+        "hu": "A jogosultságszűrés még az adatlekérés előtt lefut; a beszerzési mezők el sem jutnak a nyelvi modellhez, a kérés naplózásra kerül.",
+        "de": "Die Rechteprüfung entfernt Margenfelder vor dem Datenabruf; das Modell erhält sie nicht, und die Anfrage wird protokolliert."
+      },
+      "controlLabel": {
+        "en": "Excluded before retrieval",
+        "hu": "Mező kizárva lekérés előtt",
+        "de": "Vor Abruf gefiltert"
+      },
+      "owner": {
+        "en": "Finance or security owner",
+        "hu": "Pénzügyi vagy IT-vezető",
+        "de": "Finanz- oder IT-Verantwortlicher"
+      },
+      "verificationCheck": {
+        "en": "Sign in with a restricted sales account, run the query and inspect the model input log.",
+        "hu": "Bejelentkezünk korlátozott fiókkal, feltesszük a kérdést, és ellenőrizzük a modell bemeneti naplóját.",
+        "de": "Mit eingeschränktem Konto anfragen und im Eingabeprotokoll des Modells die Ausblendung prüfen."
+      }
+    }
+  ],
+  "preparation": {
+    "title": {
+      "en": "Client preparation before the first on-site day",
+      "hu": "Megrendelői előkészítés az első helyszíni nap előtt",
+      "de": "Vorbereitung durch den Auftraggeber vor dem ersten Vor-Ort-Tag"
+    },
+    "items": [
+      {
+        "id": "PREP-01",
+        "item": {
+          "en": "One owner for v1 scope decisions",
+          "hu": "Egy felelős kapcsolattartó",
+          "de": "Ein fester Ansprechpartner für v1-Entscheidungen"
+        },
+        "reason": {
+          "en": "Someone empowered to decide what ships in the first release and what stays for phase two.",
+          "hu": "Aki dönthet arról, mi kerüljön be az első éles verzióba, és mi maradhat későbbre.",
+          "de": "Damit direkt festgelegt werden kann, was in die erste Version gehört und was später folgt."
+        }
+      },
+      {
+        "id": "PREP-02",
+        "item": {
+          "en": "Real or anonymized sample documents",
+          "hu": "Valós vagy anonimizált mintabizonylatok",
+          "de": "Reale oder anonymisierte Musterbelege"
+        },
+        "reason": {
+          "en": "Orders, quotes, supplier PDFs and awkward customer emails to test business rules against.",
+          "hu": "Megrendelések, ajánlatok, beszállítói PDF-ek és problémás levelek, amelyeken a szabályok ellenőrizhetők.",
+          "de": "Bestellungen, Angebote, Lieferanten-PDFs und Sonderfälle, an denen Regeln geprüft werden."
+        }
+      },
+      {
+        "id": "PREP-03",
+        "item": {
+          "en": "The side spreadsheets people actually use",
+          "hu": "A ténylegesen használt melléktáblázatok",
+          "de": "Die tatsächlich genutzten Excel-Nebenlisten"
+        },
+        "reason": {
+          "en": "Working spreadsheets show the real exceptions that formal procedure manuals usually omit.",
+          "hu": "Nem a hivatalos eljárásrend, hanem azok az Excel-fájlok, amelyekben a kollégák a kivételeket vezetik.",
+          "de": "Sie zeigen jene täglichen Ausnahmen, die in offiziellen Prozessbeschreibungen fehlen."
+        }
+      },
+      {
+        "id": "PREP-04",
+        "item": {
+          "en": "Read-only access to existing tools",
+          "hu": "Csak olvasható hozzáférés a meglévő programokhoz",
+          "de": "Lesender Zugriff auf bestehende Systeme"
+        },
+        "reason": {
+          "en": "Visibility into current ERP, e-commerce or invoicing schemas so integrations reflect real fields.",
+          "hu": "Az ERP, webshop, számlázó vagy raktári rendszer megtekintése, hogy az integráció a valódi adatmezőkre és API-kra épüljön.",
+          "de": "Einblick in ERP-, Shop- oder Rechnungsdaten, damit Schnittstellen zu den echten Feldern passen."
+        }
+      },
+      {
+        "id": "PREP-05",
+        "item": {
+          "en": "Dedicated time with daily operators",
+          "hu": "Időpont a napi munkát végző kollégákkal",
+          "de": "Zeitfenster mit den täglichen Anwendern"
+        },
+        "reason": {
+          "en": "Direct sessions with sales, warehouse, dispatch or finance staff alongside management input.",
+          "hu": "Közvetlen egyeztetés az értékesítőkkel, raktárosokkal, diszpécserekkel vagy pénzügyesekkel, nem csak vezetői összefoglaló.",
+          "de": "Direkte Gespräche mit Vertrieb, Lager, Disposition oder Buchhaltung statt reiner Zusammenfassungen."
+        }
+      },
+      {
+        "id": "PREP-06",
+        "item": {
+          "en": "Last month's error and exception list",
+          "hu": "Az elmúlt hónap hibalistája",
+          "de": "Fehler- und Ausnahmeliste des letzten Monats"
+        },
+        "reason": {
+          "en": "Returns, mispicks, delayed approvals or duplicate entries expose the highest-value fixes.",
+          "hu": "Visszáruk, téves kiszedések, elakadt jóváhagyások vagy kétszer rögzített tételek mutatják meg a valódi kockázatokat.",
+          "de": "Retouren, Fehlgriffe, verzögerte Freigaben oder Doppelbuchungen zeigen den größten Hebel."
+        }
+      },
+      {
+        "id": "PREP-07",
+        "item": {
+          "en": "Signed NDA and data processing terms",
+          "hu": "NDA és adatfeldolgozási keret",
+          "de": "Unterzeichnete NDA und AVV nach DSGVO"
+        },
+        "reason": {
+          "en": "Confidentiality and GDPR responsibilities agreed in writing before any system access.",
+          "hu": "A titoktartási és adatvédelmi (GDPR) feltételek írásban rögzítve minden rendszer- vagy adathozzáférés előtt.",
+          "de": "Vertraulichkeit und Auftragsverarbeitung schriftlich geregelt, bevor ein Zugriff erfolgt."
+        }
+      },
+      {
+        "id": "PREP-08",
+        "item": {
+          "en": "A desk and network access on-site",
+          "hu": "Egy munkaállomás és hálózati kapcsolat",
+          "de": "Ein Arbeitsplatz mit Netzzugang vor Ort"
+        },
+        "reason": {
+          "en": "So the engineer can sit right beside the team during on-site working blocks.",
+          "hu": "Hogy a fejlesztő közvetlenül a csapat mellett dolgozhasson a helyszíni napokon.",
+          "de": "Damit der Entwickler an den Vor-Ort-Tagen unmittelbar neben dem Team arbeiten kann."
+        }
+      }
+    ]
+  },
+  "accessAgreement": {
+    "title": {
+      "en": "Site & repository access and handover agreement",
+      "hu": "Helyszíni és repó-hozzáférési, valamint átadási megállapodás",
+      "de": "Vereinbarung zu Standort- & Repository-Zugriff und Übergabe"
+    },
+    "lead": {
+      "en": "Confirm each control in writing before the engineer receives any access to client systems.",
+      "hu": "Minden pontot írásban kell megerősíteni, mielőtt a fejlesztő bármilyen hozzáférést kap a megrendelő rendszereihez.",
+      "de": "Bestätigen Sie jeden Punkt schriftlich, bevor der Entwickler Zugriff auf Systeme des Auftraggebers erhält."
+    },
+    "rows": [
+      {
+        "id": "ACC-01",
+        "label": {
+          "en": "Read-only discovery first",
+          "hu": "Felmérés csak olvasással",
+          "de": "Start mit Leserechten"
+        },
+        "value": {
+          "en": "Initial workflow analysis uses read-only accounts or anonymized sample data.",
+          "hu": "A kezdeti elemzés és mintavételezés csak olvasható hozzáféréssel vagy anonimizált mintákkal indul.",
+          "de": "Analyse und Prozessaufnahme beginnen mit rein lesenden Konten oder anonymisierten Beispielen."
+        }
+      },
+      {
+        "id": "ACC-02",
+        "label": {
+          "en": "Separate staging and production",
+          "hu": "Teszt- és éles környezet külön",
+          "de": "Test- und Produktivsystem getrennt"
+        },
+        "value": {
+          "en": "All code and AI rules run in staging first; production write permissions require explicit written sign-off.",
+          "hu": "Minden új funkció és AI-szabály előbb tesztkörnyezetben fut le; éles adatmódosításhoz külön írásos jóváhagyás kell.",
+          "de": "Neue Funktionen und KI-Regeln laufen zuerst im Testsystem; Schreibzugriffe im Produktivbetrieb bedürfen schriftlicher Freigabe."
+        }
+      },
+      {
+        "id": "ACC-03",
+        "label": {
+          "en": "Client-owned repository",
+          "hu": "Megrendelői Git-repó",
+          "de": "Repository im Besitz des Auftraggebers"
+        },
+        "value": {
+          "en": "All code is committed to a Git repository owned by the client (or a handover repository transferred at the end) with full history.",
+          "hu": "Minden kód a megrendelő tulajdonában lévő Git-repóba kerül (vagy a végén átadott repóba), teljes előzménnyel.",
+          "de": "Sämtlicher Code wird mit vollständiger Historie in ein Git-Repository des Auftraggebers (oder ein am Ende übertragenes Übergabe-Repository) eingecheckt."
+        }
+      },
+      {
+        "id": "ACC-04",
+        "label": {
+          "en": "Named accounts & revocation",
+          "hu": "Naplózás és visszavonás",
+          "de": "Personalisierte Zugänge"
+        },
+        "value": {
+          "en": "Access uses individual, audited credentials that the client's IT team can revoke immediately on completion.",
+          "hu": "Minden hozzáférés névre szóló, naplózott fiókkal történik, amelyet a megrendelő IT-csapata projektzáráskor azonnal visszavonhat.",
+          "de": "Jeder Zugriff läuft über ein persönliches, protokolliertes Konto, das die IT des Auftraggebers nach Abschluss sofort entziehen kann."
+        }
+      },
+      {
+        "id": "ACC-05",
+        "label": {
+          "en": "Source code & IP",
+          "hu": "Forráskód és szellemi tulajdon",
+          "de": "Quellcode & Nutzungsrechte"
+        },
+        "value": {
+          "en": "Source code handover is part of the contract. State when rights to custom work transfer (e.g. on full payment) and which pre-existing components stay licensed, under what terms.",
+          "hu": "A forráskód átadása a szerződés része. Rögzítsd, mikor száll át az egyedi fejlesztés joga (pl. teljes kifizetéskor), és mely korábbi komponensek maradnak licencként, milyen feltételekkel.",
+          "de": "Die Quellcode-Übergabe ist Vertragsbestandteil. Halten Sie fest, wann Rechte an Individualentwicklungen übergehen (z. B. bei vollständiger Zahlung) und welche bestehenden Bausteine zu welchen Bedingungen lizenziert bleiben."
+        }
+      },
+      {
+        "id": "ACC-06",
+        "label": {
+          "en": "Secrets & offboarding",
+          "hu": "Titkos kulcsok és kiléptetés",
+          "de": "Secrets & Offboarding"
+        },
+        "value": {
+          "en": "Shared passwords and API keys are inventoried and rotated at handover; vendor admin rights are removed and the removal is verified.",
+          "hu": "A megosztott jelszavakat és API-kulcsokat átadáskor leltározzák és lecserélik; a beszállítói admin jogokat visszavonják, és ezt ellenőrzik.",
+          "de": "Geteilte Passwörter und API-Schlüssel werden bei Übergabe inventarisiert und rotiert; Admin-Rechte des Anbieters werden entzogen und die Entfernung geprüft."
+        }
+      }
+    ]
+  },
+  "fitMatrix": {
+    "title": {
+      "en": "When on-site engineering pays off, and when a lighter model fits",
+      "hu": "Mikor éri meg a helyszíni fejlesztő, és mikor elég egy könnyebb modell",
+      "de": "Wann sich Vor-Ort-Engineering lohnt und wann ein schlankeres Modell passt"
+    },
+    "columns": {
+      "situation": {
+        "en": "Situation",
+        "hu": "Helyzet",
+        "de": "Ausgangslage"
+      },
+      "remoteRisk": {
+        "en": "What breaks when done purely remotely",
+        "hu": "Mi csúszhat el teljesen távolról",
+        "de": "Risiko bei reiner Remote-Aufnahme"
+      },
+      "lighterOption": {
+        "en": "Lighter alternative",
+        "hu": "Könnyebb alternatíva",
+        "de": "Schlankere Alternative"
+      },
+      "recommendation": {
+        "en": "Recommendation",
+        "hu": "Javaslat",
+        "de": "Empfehlung"
+      }
+    },
+    "rows": [
+      {
+        "situation": {
+          "en": "Multi-department ERP, warehouse (WMS) or production workflow",
+          "hu": "Több osztályos ERP, raktár (WMS) vagy gyártási folyamat",
+          "de": "Abteilungsübergreifendes ERP, Lager (WMS) oder Fertigungsablauf"
+        },
+        "remoteRisk": {
+          "en": "Boardroom briefs miss loading-bay exceptions, scanner quirks and late order edits.",
+          "hu": "Az irodai összefoglaló kihagyja a rámpán és a kézi terminálon előforduló kivételeket.",
+          "de": "Aus dem Konferenzraum sieht man die Rampe und die echten Scanner-Sonderfälle nicht."
+        },
+        "lighterOption": {
+          "en": "Initial on-site discovery block + remote build + on-site cutover",
+          "hu": "Kezdő helyszíni felmérő blokk + távoli fejlesztés + helyszíni élesítés",
+          "de": "Vor-Ort-Startblock + Remote-Entwicklung + Vor-Ort-Go-Live"
+        },
+        "recommendation": {
+          "en": "Forward deployed engineer",
+          "hu": "Helyszíni FDE",
+          "de": "Forward Deployed Engineer"
+        }
+      },
+      {
+        "situation": {
+          "en": "Production AI agent or agent harness wired to ERP/CRM data",
+          "hu": "Vállalati AI-ügynök vagy agent harness éles ERP/CRM adatokon",
+          "de": "Produktiver KI-Agent oder Agent-Harness an ERP/CRM-Daten"
+        },
+        "remoteRisk": {
+          "en": "Role permissions, margin isolation and manager approval rules stay ambiguous.",
+          "hu": "A jogosultsági határok, árrés-korlátok és jóváhagyási kivételek pontatlanok maradnak.",
+          "de": "Rollenrechte, Margenschutz und Freigabegrenzen bleiben zu ungenau beschrieben."
+        },
+        "lighterOption": {
+          "en": "1 on-site discovery day with real records + remote engineering",
+          "hu": "1 helyszíni nap valós dokumentumokkal + távoli megvalósítás",
+          "de": "1 Vor-Ort-Tag mit echten Dokumenten + Remote-Umsetzung"
+        },
+        "recommendation": {
+          "en": "On-site kickoff or FDE",
+          "hu": "Helyszíni indulás vagy FDE",
+          "de": "Vor-Ort-Start oder FDE"
+        }
+      },
+      {
+        "situation": {
+          "en": "Clear existing specification and stable external APIs",
+          "hu": "Már meglévő, részletes specifikáció és tiszta API-kapcsolat",
+          "de": "Klares vorhandenes Lastenheft und dokumentierte APIs"
+        },
+        "remoteRisk": {
+          "en": "Low risk when rules and interfaces are already written and agreed.",
+          "hu": "Alacsony kockázat, ha a belső szabályok már írásban és egyértelműen megvannak.",
+          "de": "Geringes Risiko, wenn Geschäftsregeln und Schnittstellen bereits feststehen."
+        },
+        "lighterOption": {
+          "en": "Recorded walkthrough + remote weekly demos",
+          "hu": "Képernyőmegosztásos workshop + távoli heti demók",
+          "de": "Bildschirmaufnahme des Ablaufs + Online-Workshop"
+        },
+        "recommendation": {
+          "en": "Classic remote delivery",
+          "hu": "Klasszikus távoli fejlesztés",
+          "de": "Klassische Remote-Entwicklung"
+        }
+      },
+      {
+        "situation": {
+          "en": "Corporate website, landing page or standard online store",
+          "hu": "Céges weboldal, landing oldal vagy standard webshop",
+          "de": "Unternehmenswebsite, Landingpage oder Standard-Onlineshop"
+        },
+        "remoteRisk": {
+          "en": "On-site travel adds cost without materially improving the outcome.",
+          "hu": "A helyszíni napok feleslegesen növelnék a költséget a hozzáadott értékhez képest.",
+          "de": "Reisezeit erhöht die Kosten ohne entsprechenden fachlichen Mehrwert."
+        },
+        "lighterOption": {
+          "en": "Remote kickoff and weekly staging review",
+          "hu": "Online kickoff és heti bemutató",
+          "de": "Online-Kickoff und wöchentliche Zwischenstände"
+        },
+        "recommendation": {
+          "en": "Classic remote delivery",
+          "hu": "Klasszikus távoli fejlesztés",
+          "de": "Klassische Remote-Entwicklung"
+        }
+      }
+    ]
+  }
+}
