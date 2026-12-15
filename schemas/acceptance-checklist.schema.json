@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-software-acceptance-kit:schema:acceptance-checklist",
+  "title": "AI & software acceptance checklist",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "locales", "sources", "priorities", "statuses", "gate", "categories", "items"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "locales": { "type": "array", "items": { "enum": ["en", "hu", "de"] }, "minItems": 3, "uniqueItems": true },
+    "sources": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+    "priorities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["must", "high"],
+      "properties": { "must": { "$ref": "#/$defs/text" }, "high": { "$ref": "#/$defs/text" } }
+    },
+    "statuses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pass", "fix", "blocker", "open", "na"],
+      "properties": {
+        "pass": { "$ref": "#/$defs/text" },
+        "fix": { "$ref": "#/$defs/text" },
+        "blocker": { "$ref": "#/$defs/text" },
+        "open": { "$ref": "#/$defs/text" },
+        "na": { "$ref": "#/$defs/text" }
+      }
+    },
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["readinessThreshold", "rules"],
+      "properties": {
+        "readinessThreshold": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "rules": { "$ref": "#/$defs/text" }
+      }
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "order", "title"],
+        "properties": {
+          "id": { "$ref": "#/$defs/categoryId" },
+          "order": { "type": "integer", "minimum": 1, "maximum": 6 },
+          "title": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 26,
+      "maxItems": 26,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "category", "priority", "title", "howToCheck", "expectedPass", "redFlag"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^(BIZ|DAT|SEC|AIA|TRN|KTR)-\\d{2}$" },
+          "category": { "$ref": "#/$defs/categoryId" },
+          "priority": { "enum": ["must", "high"] },
+          "references": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "title": { "$ref": "#/$defs/text" },
+          "howToCheck": { "$ref": "#/$defs/text" },
+          "expectedPass": { "$ref": "#/$defs/text" },
+          "redFlag": { "$ref": "#/$defs/text" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "categoryId": { "enum": ["business", "data", "security", "aiAct", "training", "handover"] },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "hu", "de"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "hu": { "type": "string", "minLength": 1 },
+        "de": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

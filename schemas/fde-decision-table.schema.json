@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:ai-software-acceptance-kit:schema:fde-decision-table",
+  "title": "FDE on-site specification kit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "version", "locales", "title", "purpose", "controlTypes", "columns", "sampleNote", "sampleRules", "preparation", "accessAgreement", "fitMatrix"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "locales": { "type": "array", "items": { "enum": ["en", "hu", "de"] }, "minItems": 3, "uniqueItems": true },
+    "title": { "$ref": "#/$defs/text" },
+    "purpose": { "$ref": "#/$defs/text" },
+    "sampleNote": { "$ref": "#/$defs/text" },
+    "controlTypes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["allowed", "guarded"],
+      "properties": { "allowed": { "$ref": "#/$defs/text" }, "guarded": { "$ref": "#/$defs/text" } }
+    },
+    "columns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "trigger", "inputSample", "expectedState", "controlType", "owner", "verificationCheck", "status", "evidence"],
+      "properties": {
+        "id": { "$ref": "#/$defs/text" },
+        "trigger": { "$ref": "#/$defs/text" },
+        "inputSample": { "$ref": "#/$defs/text" },
+        "expectedState": { "$ref": "#/$defs/text" },
+        "controlType": { "$ref": "#/$defs/text" },
+        "owner": { "$ref": "#/$defs/text" },
+        "verificationCheck": { "$ref": "#/$defs/text" },
+        "status": { "$ref": "#/$defs/text" },
+        "evidence": { "$ref": "#/$defs/text" }
+      }
+    },
+    "sampleRules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "controlType", "name", "trigger", "inputSample", "expectedState", "controlLabel", "owner", "verificationCheck"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^FDE-R\\d+$" },
+          "controlType": { "enum": ["allowed", "guarded"] },
+          "name": { "$ref": "#/$defs/text" },
+          "trigger": { "$ref": "#/$defs/text" },
+          "inputSample": { "$ref": "#/$defs/text" },
+          "expectedState": { "$ref": "#/$defs/text" },
+          "controlLabel": { "$ref": "#/$defs/text" },
+          "owner": { "$ref": "#/$defs/text" },
+          "verificationCheck": { "$ref": "#/$defs/text" }
+        }
+      }
+    },
+    "preparation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "items"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "item", "reason"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^PREP-\\d{2}$" },
+              "item": { "$ref": "#/$defs/text" },
+              "reason": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+    "accessAgreement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "lead", "rows"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "lead": { "$ref": "#/$defs/text" },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "value"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^ACC-\\d{2}$" },
+              "label": { "$ref": "#/$defs/text" },
+              "value": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    },
+    "fitMatrix": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "columns", "rows"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "columns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["situation", "remoteRisk", "lighterOption", "recommendation"],
+          "properties": {
+            "situation": { "$ref": "#/$defs/text" },
+            "remoteRisk": { "$ref": "#/$defs/text" },
+            "lighterOption": { "$ref": "#/$defs/text" },
+            "recommendation": { "$ref": "#/$defs/text" }
+          }
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["situation", "remoteRisk", "lighterOption", "recommendation"],
+            "properties": {
+              "situation": { "$ref": "#/$defs/text" },
+              "remoteRisk": { "$ref": "#/$defs/text" },
+              "lighterOption": { "$ref": "#/$defs/text" },
+              "recommendation": { "$ref": "#/$defs/text" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["en", "hu", "de"],
+      "properties": {
+        "en": { "type": "string", "minLength": 1 },
+        "hu": { "type": "string", "minLength": 1 },
+        "de": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

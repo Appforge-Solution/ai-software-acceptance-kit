@@ -1,0 +1,39 @@
+{
+  "name": "ai-software-acceptance-kit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vendor-neutral 26-point acceptance checklist for AI, ERP and custom software projects, plus a Forward Deployed Engineer on-site specification kit. EN / HU / DE data, Markdown templates, Excel workbooks and an Agent Skill.",
+  "license": "MIT",
+  "author": "AppForge Solution Kft. <balint@appforge.hu>",
+  "homepage": "https://github.com/Appforge-Solution/ai-software-acceptance-kit#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Appforge-Solution/ai-software-acceptance-kit.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "build": "npm run build:templates && npm run build:workbooks",
+    "build:templates": "node scripts/build-templates.mjs",
+    "build:workbooks": "node scripts/build-workbooks.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "jszip": "^3.10.2"
+  },
+  "keywords": [
+    "acceptance-testing",
+    "eu-ai-act",
+    "checklist",
+    "vendor-evaluation",
+    "forward-deployed-engineer",
+    "agent-skills",
+    "excel"
+  ]
+}
