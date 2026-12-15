@@ -1,0 +1,26 @@
+# ai-software-acceptance-kit
+
+> Vendor-neutral 26-point Enterprise AI & Software Acceptance Checklist (including EU AI Act Regulation (EU) 2024/1689 & (EU) 2026/1744), Forward Deployed Engineer (FDE) on-site specification decision table & access agreement in EN/HU/DE, Excel (.xlsx) workbook generator, and `skills.sh` Agent Skill.
+
+## Install Agent Skill
+
+`npx skills add Appforge-Solution/ai-software-acceptance-kit`
+
+## Contents
+
+- `data/acceptance-checklist.json`: 26 checks across 6 categories (Scope, Data Migration & Kill-Switch, Security/RBAC/Guardrails, EU AI Act, Training & Hypercare, Root Ownership & Blank Laptop Handover) in EN, HU, DE
+- `data/fde-decision-table.json`: FDE on-site decision table sample rules, preparation checklist, fit matrix, and repository/site access clauses in EN, HU, DE
+- `templates/{en,hu,de}/`: Ready-to-copy Markdown templates (acceptance checklist, FDE worksheet, access agreement)
+- `scripts/build-workbooks.mjs`: Generates multi-tab Swiss-editorial `.xlsx` workbooks (`dist/ai-software-acceptance-{en,hu,de}.xlsx`) with Go/Hold/No-Go gate formulas and vendor scorecard
+- `skills/ai-software-acceptance/SKILL.md`: Portable Agent Skill for Codex, Claude Code, and compatible coding agents
+
+## Commands
+
+- `npm run build:workbooks` | `npm run build:templates` | `npm test`
+
+## Links
+
+- Source: https://github.com/Appforge-Solution/ai-software-acceptance-kit
+- Interactive web checklist: https://appforge.hu/en/ai-software-verification-checklist/
+- On-site FDE model: https://appforge.hu/en/forward-deployed-engineer/
+- Maintainer: AppForge Solution Kft. (https://appforge.hu)
