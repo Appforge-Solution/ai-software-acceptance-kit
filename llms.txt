@@ -12,7 +12,7 @@
 - `data/fde-decision-table.json`: FDE on-site decision table sample rules, preparation checklist, fit matrix, and repository/site access clauses in EN, HU, DE
 - `templates/{en,hu,de}/`: Ready-to-copy Markdown templates (acceptance checklist, FDE worksheet, access agreement)
 - `scripts/build-workbooks.mjs`: Generates multi-tab Swiss-editorial `.xlsx` workbooks (`dist/ai-software-acceptance-{en,hu,de}.xlsx`) with Go/Hold/No-Go gate formulas and vendor scorecard
-- `skills/ai-software-acceptance/SKILL.md`: Portable Agent Skill for Codex, Claude Code, and compatible coding agents
+- `skills/ai-software-acceptance-kit/SKILL.md`: Portable Agent Skill for Codex, Claude Code, and compatible coding agents
 
 ## Commands
 
@@ -21,6 +21,6 @@
 ## Links
 
 - Source: https://github.com/Appforge-Solution/ai-software-acceptance-kit
-- Interactive web checklist: https://appforge.hu/en/ai-software-verification-checklist/
+- Interactive web checklist: https://appforge.hu/en/ai-software-verification-checklist/ (HU: https://appforge.hu/ai-es-szoftver-ellenorzolista/ · DE: https://appforge.hu/de/ki-software-pruefliste/)
 - On-site FDE model: https://appforge.hu/en/forward-deployed-engineer/
 - Maintainer: [AppForge Solution Kft.](https://appforge.hu)

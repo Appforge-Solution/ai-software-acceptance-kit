@@ -21,8 +21,8 @@ function frontmatter(md) {
 describe("Agent Skills", () => {
   const skills = fs.readdirSync(skillsDir, { withFileTypes: true }).filter((d) => d.isDirectory());
 
-  it("ships the ai-software-acceptance skill", () => {
-    assert.ok(skills.some((d) => d.name === "ai-software-acceptance"));
+  it("ships the ai-software-acceptance-kit skill (named after the repository)", () => {
+    assert.ok(skills.some((d) => d.name === "ai-software-acceptance-kit"));
   });
 
   for (const dir of skills) {

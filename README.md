@@ -10,7 +10,10 @@ A vendor-neutral **26-point acceptance checklist**, **Excel handover scorecard**
 - **Forward Deployed Engineer (FDE) on-site specification kit**: decision-table template, client preparation list and a site and repository access agreement
 - **Agent Skill** so Claude Code, Codex and other coding agents can run the audit on a real project
 
-Interactive versions: [AI & software verification checklist](https://appforge.hu/en/ai-software-verification-checklist/) · [Forward deployed engineer](https://appforge.hu/en/forward-deployed-engineer/)
+Interactive versions:
+
+- AI & software verification checklist: [English](https://appforge.hu/en/ai-software-verification-checklist/) · [Magyar](https://appforge.hu/ai-es-szoftver-ellenorzolista/) · [Deutsch](https://appforge.hu/de/ki-software-pruefliste/)
+- Forward deployed engineer: [English](https://appforge.hu/en/forward-deployed-engineer/) · [Magyar](https://appforge.hu/forward-deployed-engineer/) · [Deutsch](https://appforge.hu/de/forward-deployed-engineer/)
 
 ## The 26 checks
 
@@ -77,7 +80,7 @@ Then ask, for example:
 - "Csináld meg a 26 pontos átvételi ellenőrzést erre a projektre."
 - "Erstelle eine FDE-Entscheidungstabelle für unseren Lager-Workflow."
 
-The skill reads the bundled checklist, inspects the repository for evidence (tests, CI, idempotency, secrets, setup steps), asks for what only people can prove, scores every check and returns the verdict with a table of findings. See [`skills/ai-software-acceptance/SKILL.md`](skills/ai-software-acceptance/SKILL.md).
+The skill reads the bundled checklist, inspects the repository for evidence (tests, CI, idempotency, secrets, setup steps), asks for what only people can prove, scores every check and returns the verdict with a table of findings. See [`skills/ai-software-acceptance-kit/SKILL.md`](skills/ai-software-acceptance-kit/SKILL.md).
 
 ### Structured data
 

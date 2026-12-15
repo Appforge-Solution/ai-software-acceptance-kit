@@ -1,5 +1,5 @@
 ---
-name: ai-software-acceptance
+name: ai-software-acceptance-kit
 description: Run a structured 26-point acceptance audit (scope, data migration, security and AI guardrails, EU AI Act, training, handover) on a software, ERP or AI project and return a Go / Hold / No-Go verdict with evidence, or draft a Forward Deployed Engineer (FDE) on-site specification with a decision table and access agreement. Use when asked to accept, audit, sign off, hand over or evaluate a vendor's software or AI system, check EU AI Act readiness, or prepare on-site engineering. Works in English, Hungarian and German.
 ---
 

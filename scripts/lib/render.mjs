@@ -113,7 +113,7 @@ export function renderAll() {
     };
     for (const [name, body] of Object.entries(docs)) {
       files[`templates/${locale}/${name}`] = body;
-      files[`skills/ai-software-acceptance/references/${locale}/${name}`] = body;
+      files[`skills/ai-software-acceptance-kit/references/${locale}/${name}`] = body;
     }
   }
   return files;
