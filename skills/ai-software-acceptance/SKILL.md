@@ -105,9 +105,9 @@ Readiness <x>% (<pass> of <applicable> applicable) · Must-Pass open: <n> · Blo
 ```
 
 Cite file paths, commands and their output as evidence. Keep findings factual. If the user wants a spreadsheet, point them to the workbook (`npm run build:workbooks` in the kit repository) and emit the **exact localized status strings** for column H of the Checklist sheet (matching `data/acceptance-checklist.json`):
-- **EN:** `Pass`, `Needs fix`, `Blocker`, `Open`, `N/A`
-- **HU:** `Megfelelt`, `Javítandó`, `Blokkoló`, `Nyitott`, `N/A`
-- **DE:** `Erfüllt`, `Nachbessern`, `Blocker`, `Offen`, `N/A`
+- **EN:** `Pass`, `Needs Fix`, `Blocker`, `Open`, `N/A`
+- **HU:** `Megfelelt`, `Javítandó`, `Blokkoló`, `Nyitott`, `Nem releváns`
+- **DE:** `Bestanden`, `Nachbessern`, `Blocker`, `Offen`, `N/A`
 
 ## FDE on-site specification
 

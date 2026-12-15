@@ -23,4 +23,4 @@
 - Source: https://github.com/Appforge-Solution/ai-software-acceptance-kit
 - Interactive web checklist: https://appforge.hu/en/ai-software-verification-checklist/
 - On-site FDE model: https://appforge.hu/en/forward-deployed-engineer/
-- Maintainer: AppForge Solution Kft. (https://appforge.hu)
+- Maintainer: [AppForge Solution Kft.](https://appforge.hu)

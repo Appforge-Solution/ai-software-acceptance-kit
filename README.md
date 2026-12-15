@@ -1,6 +1,9 @@
-# AI & Software Acceptance Kit
+# AI & Software Acceptance Kit — 26-Point Audit Checklist & Excel Handover Scorecard
 
-A vendor-neutral kit for accepting AI, ERP and custom software projects, in **English, Hungarian and German**:
+[![CI](https://github.com/Appforge-Solution/ai-software-acceptance-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Appforge-Solution/ai-software-acceptance-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+A vendor-neutral **26-point acceptance checklist**, **Excel handover scorecard** (with live Go / Hold / No-Go gate formulas), and **Forward Deployed Engineer (FDE)** on-site specification kit for accepting AI, ERP and custom software projects in **English, Hungarian and German** (see [llms.txt](llms.txt)):
 
 - **26 acceptance checks** across six areas, each with how to verify it, the proof to expect and the warning sign to watch for
 - **Excel workbooks** with live Go / Hold / No-Go gate formulas, a weighted vendor scorecard and a handover and EU AI Act Art. 4 training log
@@ -112,4 +115,4 @@ This kit is practical guidance, not legal advice.
 
 ---
 
-<sub>Maintained by [AppForge Solution Kft.](https://appforge.hu)</sub>
+<sub>Maintained by [AppForge Solution Kft.](https://appforge.hu) — custom enterprise ERP, Forward Deployed Engineering, and production AI delivery in Budapest & the EU.</sub>
